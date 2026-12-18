@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070d18">
+  <title>AI ARENA｜大模型生成与检测评测工作台</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="arith.css">
+  <link rel="stylesheet" href="theme-dark.css">
+</head>
+<body>
+<header class="top">
+  <div class="hero">
+    <div class="kicker">软件测试课程 · 大模型生成与检测评测 · 真实实验结果审阅</div>
+    <h1>AI Arena<br>大模型生成与检测评测工作台</h1>
+    <p class="sub">五平台 · 五类写作任务 · 多轮改写 · 探索性来源判别 · 真实算术复算</p>
+    <div class="meta"><span><b>作者</b>　卢昱萱</span><span><b>学号</b>　2024405943</span><span><b>班级</b>　24级3班</span><span><b>数据快照</b>　2026-12-18</span><span><b>离线可用</b>　无需联网</span></div>
+    <div class="hero-actions">
+      <a class="pill-link gold" href="downloads/report.pdf" target="_blank">打开 21 页正文 PDF ↗</a>
+      <a class="pill-link" href="downloads/evaluation-results.xlsx">打开结果总表 XLSX ↗</a>
+      <a class="pill-link" href="https://github.com/Lyx-maker6/ai-arena-eval-workbench#readme">GitHub 仓库与说明 ↗</a>
+    </div>
+  </div>
+</header>
+<nav class="topnav" aria-label="平台视图">
+  <div class="topnav-inner" role="tablist">
+    <span class="brandmark">AI&nbsp;ARENA&nbsp;/&nbsp;EVIDENCE</span>
+    <button class="tabbtn active" data-view="overview" role="tab" aria-selected="true">总览</button>
+    <button class="tabbtn" data-view="quality" role="tab" aria-selected="false">首稿：文风与质量</button>
+    <button class="tabbtn" data-view="relation" role="tab" aria-selected="false">H0 × Q：两种证据</button>
+    <button class="tabbtn" data-view="rewrite" role="tab" aria-selected="false">改写：多轮与指令</button>
+    <button class="tabbtn" data-view="classifier" role="tab" aria-selected="false">来源判别：读懂总体指标</button>
+    <button class="tabbtn" data-view="arith" role="tab" aria-selected="false">算术复算：规则执行审计</button>
+  </div>
+</nav>
+<main>
+  <!-- ============================== OVERVIEW ============================== -->
+  <section class="view active" id="view-overview" role="tabpanel">
+    <div class="section-intro"><div><div class="eyebrow">AT A GLANCE</div><h2>先看结论，再动手筛数据</h2><p class="lede">这个平台把报告里的数字变成可切换、可悬停的图表。五个平台使用统一配色：<span id="overviewLegend" class="legend-inline"></span></p></div><span class="badge">7 张彩色图 · 8 张工作表 · 21 页报告</span></div>
+    <div class="grid g4">
+      <div class="stat" style="--c:#39d9c8"><div class="num">101<small>篇独立有效正文</small></div><div class="label">五平台真实实验底稿</div><div class="desc">另有手写原稿 H 1 篇作参照，合计 102 篇。</div></div>
+      <div class="stat" style="--c:#67b7ff"><div class="num">5 × 5 × 2</div><div class="label">五平台 × 五类写作 × 两轮</div><div class="desc">50 篇首稿评测底座，测量 V、D、S、H0 与 Q。</div></div>
+      <div class="stat" style="--c:#a18dff"><div class="num">62<small>份 Q 评分</small></div><div class="label">任务质量辅助维度</div><div class="desc">50 篇首稿 + 10 篇首轮 RA + 2 篇 RH。</div></div>
+      <div class="stat" style="--c:#ffc066"><div class="num">315<small>项现场判定</small></div><div class="label">真实算术规则执行审计</div><div class="desc">15 份独立回传；字段正确率 68.25%，与质量分分开。</div></div>
+    </div>
+    <div class="callout teal"><strong>新增真实实验 · Python统计 × 大模型算术：</strong>五平台各3次独立新会话、同一冻结提示、每次核算A/B/C三篇的7个字段。15份有效回传的 <strong>215/315 = 68.25%</strong> 字段与金标一致，但只有 <strong>20/45</strong> 文段七字段全对。<a href="#arith" onclick="document.querySelector('[data-view=arith]').click();return false;" style="font-weight:800;color:#165d68">打开算术复算审计 →</a></div>
+    <div class="grid g2 pad">
+      <article class="panel"><h3>均衡 H0：五文体等权的平台均值</h3><p class="subnote">0—100 的相对指数，只在对应文体内有意义；这里是五文体均值，不是“像人概率”。</p><div id="ovH0" class="rankrows"></div><p class="footnote">加权敏感性：把话术权重调高，智谱可反超千问；把句法权重调高，豆包可超过 Kimi。分组方向较稳，相邻名次不稳健。</p></article>
+      <article class="panel"><h3>任务质量 Q：五文体等权的平台均值</h3><p class="subnote">满分 100，仅 62 份量表评分；越低不一定“更 AI”，越高也不代表文风更自然。</p><div id="ovQ" class="rankrows"></div><div class="callout teal"><strong>两种证据：</strong>25 个“文体×平台”均值单元上，H0 与 Q 的 Pearson r = −0.077、Spearman ρ = −0.048。</div></article>
+    </div>
+    <div class="grid g3 pad">
+      <div class="insight" style="--c:#2f6fa8"><div class="idx">FINDING 01</div><h3>文风看“怎么写”，质量看“写成什么”</h3><p>H0 由句长方差 V、模板密度 D、信息等级波动 S 合成；Q 按每类文体的内容、逻辑与任务要求单独评分。<strong>高 H0 可以配低 Q，低 D 也可以是高质量文本。</strong></p></div>
+      <div class="insight" style="--c:#d78a26"><div class="idx">FINDING 02</div><h3>同一提示多轮生成，会形成分布</h3><p>同平台、同底稿、同提示独立三轮，V 与 D 仍会明显变化；有的升高、有的下降。<strong>单轮结果不等于模型固定文风，更不能只取最像人的一轮。</strong></p></div>
+      <div class="insight" style="--c:#c75264"><div class="idx">FINDING 03</div><h3>V、D 有有限内部信号，但不是鉴伪器</h3><p>102 篇文本逐篇判来源：99 篇 AI 文本中检出 61 篇；人工侧仅 3 篇，正确识别 2 篇。总体判对率 61.76%，但<strong>一律猜 AI 反而有 97.06%</strong>。</p></div>
+    </div>
+    <div class="panel pad"><h3>从这里开始探索</h3><p class="subnote">点击卡片进入对应视图；所有视图都离线运行，悬停数据点或柱形可看样本口径与精确值。</p><div class="linkgrid">
+      <button class="jump" data-jump="quality"><span class="n">01 / EXPLORE</span><b>切换指标与文体</b><small>看五平台 H0、Q、V、D、S；点击热力表单元格可锁定文体与平台。</small></button>
+      <button class="jump" data-jump="relation"><span class="n">02 / COMPARE</span><b>比较 H0 与 Q</b><small>25 个均值点的散点图；按平台高亮，查看为什么相关接近 0。</small></button>
+      <button class="jump" data-jump="rewrite"><span class="n">03 / TRACE</span><b>追踪三轮改写</b><small>切换文体和 V/D 指标，看每平台三轮轨迹及写作、润色、改写分布。</small></button>
+      <button class="jump" data-jump="classifier"><span class="n">04 / UNDERSTAND</span><b>读懂总体指标</b><small>拖动阈值，实时看混淆矩阵与七项指标怎么变；先看“不是一一配对”。</small></button>
+      <button class="jump" data-jump="arith"><span class="n">05 / AUDIT</span><b>审计规则执行</b><small>15份真实回传逐条对照金标；格式合规、事实正确、内部算术自洽分开看。</small></button>
+    </div></div>
+  </section>
+
+  <!-- ============================== QUALITY ============================== -->
+  <section class="view" id="view-quality" role="tabpanel">
+    <div class="section-intro"><div><div class="eyebrow">FIRST DRAFTS · 50 TEXTS</div><h2>首稿：文风指数与任务质量</h2><p class="lede">选一个指标、一个文体，再勾选想比较的平台。指标不同，纵轴含义和量纲也不同；H0 只在同一文体内可比，选择“全部文体”时显示五文体等权均值。</p></div><span class="badge">每格 n=2 · 五平台×五文体</span></div>
+    <div class="panel">
+      <div class="controls">
+        <div class="field"><label for="metricSel">指标</label><select id="metricSel"><option value="h0">均衡 H0 · 综合文风指数</option><option value="q">Q · 任务质量（满分100）</option><option value="v">V · 句长方差</option><option value="d">D · 模板密度</option><option value="s">S · 信息等级波动</option></select></div>
+        <div class="field"><label for="genreSel">文体</label><select id="genreSel"></select></div>
+        <div class="field"><label>平台（可多选）</label><div class="checkrow" id="qualityChecks"></div></div>
+        <button class="smallbtn" id="qualityReset" type="button">恢复全部</button>
+      </div>
+      <div id="qualityTitle" style="font-weight:800;font-size:15px;margin:5px 0 0"></div><div id="qualitySubtitle" class="subnote"></div>
+      <div id="qualityBars" aria-live="polite"></div>
+      <p id="qualityNote" class="footnote"></p>
+      <div id="qualityReadout" class="readout"></div>
+    </div>
+    <div class="panel pad">
+      <div class="chart-top"><div><h3>首稿 H0 全景：五平台 × 五文体</h3><p class="subnote">格内为该平台该文体的两篇首稿均值。颜色越深，表示在<strong>同一行</strong>五个平台中相对越高；不同行不可直接比深浅。</p></div><div class="legend-inline"><span>同文体内低 <span class="gradbar"></span> 高</span></div></div>
+      <div class="heatwrap"><div id="heatmap" class="heat"></div></div>
+      <p class="hint">交互：点击任意数值格 → 上方柱状图自动切到该指标 H0、该文体，并只保留该平台；可再重新勾选其他平台或恢复全部。</p>
+    </div>
+  </section>
+
+  <!-- ============================== RELATION ============================== -->
+  <section class="view" id="view-relation" role="tabpanel">
+    <div class="section-intro"><div><div class="eyebrow">STYLE ≠ TASK QUALITY</div><h2>H0 × Q：为什么不能相互替代</h2><p class="lede">每个点是一个“文体 × 平台”均值单元，共 25 个；颜色表示平台，形状表示文体。可以高亮一个平台，观察它是否总沿着“H0 越高、Q 越高”的直线排列。</p></div><span class="badge warm">Pearson r = −0.077 · Spearman ρ = −0.048</span></div>
+    <div class="panel">
+      <div class="chart-top"><div><h3>均衡 H0 与任务质量 Q 的散点关系</h3><p class="subnote">虚线为 25 个均值点的线性拟合趋势；接近水平，表示整体单调关系很弱。</p></div><div class="swatchrow" id="relSwatches"></div></div>
+      <div class="chartwrap" id="relChart"></div><div id="relLegend" class="legendbox"></div>
+      <p class="footnote">读法：高 H0 表示在该文体的句长、模板密度、信息波动组合上更接近预先定义的目标端，不等于内容正确或文笔更好。Q 是研究者依任务量表给出的人工辅助评分，二者相关为负但绝对值很小，不能解释为“越像人就质量越低”。</p>
+    </div>
+    <div class="grid g2 pad">
+      <div class="panel"><h3>一个直观反差：人工智能科普</h3><div class="statrow" style="grid-template-columns:repeat(2,1fr)"><div class="cell" style="--c:#7659b3"><strong>69.11</strong><span>千问 H0 · 该文体最高</span></div><div class="cell" style="--c:#7659b3"><strong>85.62</strong><span>千问 Q · 五平台中偏低</span></div></div><p class="small lede">同是千问的人工智能科普首稿，H0 高并不自动带来最高 Q。</p></div>
+      <div class="panel"><h3>反向例子：豆包的人工智能科普</h3><div class="statrow" style="grid-template-columns:repeat(2,1fr)"><div class="cell" style="--c:#2f6fa8"><strong>16.55</strong><span>豆包 H0 · 该文体最低</span></div><div class="cell" style="--c:#2f6fa8"><strong>95.62</strong><span>豆包 Q · 五平台最高</span></div></div><p class="small lede">低句长波动、高模板化线索，不等于任务内容差；两项指标报告的是不同问题。</p></div>
+    </div>
+  </section>
+
+  <!-- ============================== REWRITE ============================== -->
+  <section class="view" id="view-rewrite" role="tabpanel">
+    <div class="section-intro"><div><div class="eyebrow">MULTI-ROUND &amp; INSTRUCTIONS</div><h2>改写任务：同一提示，结果也会移动</h2><p class="lede">左图追踪 AI 改写 RA：每平台对同一底稿、同一提示独立生成三轮。切换底稿与指标，观察线条是否平稳；右图把成长底稿下 G、P、RA、RH 与手写 H 放到同一 V–D 平面。</p></div><span class="badge">RA：2 类底稿 × 5 平台 × 3 轮 = 30 篇</span></div>
+    <div class="panel">
+      <div class="chart-top"><div><h3>AI 改写三轮轨迹：句长方差 V / 模板密度 D</h3><p class="subnote">横轴为同平台同提示的独立生成轮次；悬停每个点查看样本编号和精确值。</p></div>
+        <div class="controls" style="margin-bottom:0"><div class="field"><label for="raGenre">底稿文体</label><select id="raGenre"></select></div><div class="field"><label>纵轴指标</label><div class="rewrite-select" id="raMetric"><button type="button" data-m="v" class="active">V 句长方差</button><button type="button" data-m="d">D 模板密度</button></div></div></div></div>
+      <div class="chartwrap" id="raChart"></div><div id="raLegend" class="legendbox"></div><p id="raNote" class="footnote"></p>
+    </div>
+    <div class="panel pad">
+      <div class="chart-top"><div><h3>成长底稿：写作 / 改写任务的 V–D 分布</h3><p class="subnote">每点是一篇有效文本：G 按要点重新写，P 在原稿上轻度润色，RA 保留底稿立场与信息作AI改写，RH/H 为人工参照。点击下方任务组可高亮。</p></div><div class="swatchrow" id="rwSwatches"></div></div>
+      <div class="chartwrap" id="rwChart"></div><div id="rwLegend" class="legendbox"></div>
+      <div class="callout teal"><strong>怎么读：</strong>P 的点集中在手写原稿附近，句长更均匀；G 为了覆盖要点并重新组织，通常需要更多连接与层次，V、D整体上移；RA 覆盖范围更宽。位置差异是描述性对照，不是质量高低或“更像人”的分类阈值。</div>
+    </div>
+  </section>
+
+  <!-- ============================== CLASSIFIER ============================== -->
+  <section class="view" id="view-classifier" role="tabpanel">
+    <div class="section-intro"><div><div class="eyebrow">READ THE CONFUSION MATRIX FIRST</div><h2>V、D 能否区分文本来源？先读懂“总体”</h2><p class="lede">这里的“总体指标”是把 102 篇文本<strong>逐篇判成“AI 文本”或“人工侧”</strong>后汇总的结果，不是把某一个 AI 和某一个手写样本配成一对比较，也不是说 99 篇都来自 99 个独立模型。</p></div><span class="badge red">只作内部探索 · 不是可部署鉴伪准确率</span></div>
+    <div class="disc-hero">
+      <div class="truthcard" style="--c:#2f6fa8"><div class="big">99</div><div><h3>真实标签 = AI 文本组</h3><p>50 篇首稿 + 30 篇 AI 改写 RA + 10 篇按要点写作 G + 9 篇轻度润色 P。包含同一底稿的多平台、多轮相关文本。</p></div></div>
+      <div class="truthcard" style="--c:#d78a26"><div class="big">3</div><div><h3>真实标签 = 人工侧组</h3><p>1 篇独立手写原稿 H + 2 篇作者对 AI 稿的本人改写 RH。两组数量相差 33 倍，并非各占一半。</p></div></div>
+    </div>
+    <div class="panel">
+      <div class="chart-top"><div><h3>模型在做什么？</h3><p class="subnote">只用句长方差 V、模板密度 D → 标准化 → 类别平衡逻辑回归 → 给每篇算一个“判为 AI”的分数 → 达到阈值就判为 AI。留一法中，每篇都由没见过它的规则判一次。</p></div></div>
+      <div class="threshold-box"><div class="threshold-top"><b>交互：拖动判别阈值 <span class="fade">（报告正式结果固定为 0.50）</span></b><div style="display:flex;align-items:center;gap:12px"><button class="smallbtn" id="thresholdReset" type="button">恢复 0.50</button><span class="threshold-val" id="thresholdVal">0.50</span></div></div><input id="threshold" type="range" min="0.05" max="0.95" step="0.01" value="0.50" aria-label="判别阈值"><div style="display:flex;justify-content:space-between;color:#718895;font-size:11px"><span>更严：分数要高才判AI（人工侧易漏）</span><span>更宽：更多文本判AI</span></div></div>
+      <div class="metricgrid" id="metricCards"></div>
+      <div class="grid g2" style="margin-top:5px">
+        <div><h3 style="font-size:15px">逐篇判断对错：混淆矩阵</h3><p class="subnote">行 = 真实标签；列 = 模型判成什么。</p><table class="matrix" id="matrix"></table><p id="matrixRead" class="callout teal" style="margin-top:13px"></p></div>
+        <div><h3 style="font-size:15px">102 篇样本各自的“判为AI”分数</h3><p class="subnote">越靠右越被模型认为像 AI；蓝点真实为 AI 文本，橙点真实为人工侧。红圈表示当前阈值下判错，竖线为阈值。</p><div id="scoreChart" class="scorewrap"></div><div id="scoreLegend" class="legendbox"></div></div>
+      </div>
+      <div class="insights2">
+        <div class="mini"><b>为什么总体判对率 61.76% 看起来不高？</b>因为模型为了兼顾只有 3 篇的人工侧组，把 38 篇 AI 文本判成了人工侧；漏掉的 AI 文本多，所以总体正确 63/102。但真正的人工侧 3 篇里识别了 2 篇，避免了“全部猜 AI”那种看似很高、实际毫无区分力的结果。</div>
+        <div class="mini"><b>为什么不能只看准确率？</b>“一律猜 AI”无需任何特征，准确率也有 97.06%、AI 检出率 100%；但它把 3 篇人工侧全判成 AI，人工侧识别率 0%，AUC 0.50（等同随机）。因此要同时看人工侧识别率、平衡准确率、AUC 和四格人数。</div>
+      </div>
+      <div class="callout red"><strong>必须同时说明的边界：</strong>①人工侧只有 3 篇，且其中 2 篇是作者对 AI 底稿的改写，不代表独立从零写作的人群；②99 篇 AI 文本来自同一批底稿的多平台、多轮输出，不是 99 个互不相关的样本；③没有外部盲测或预先冻结的规则，AUC 0.737 只说明 V、D 在<strong>本实验内部</strong>有一定区分信号，不能外推为真实鉴伪准确率，更不能推断作者身份、写作能力或人格。</div>
+      <p class="footnote">指标口径：AI 文本作为正类；总体判对率 =（AI 文本正确判为 AI 的篇数 + 人工侧正确判为人工侧的篇数）÷102。AI文本检出率 = 正确判为AI的AI文本数 ÷99。人工侧识别率 = 正确判为人工侧的人工稿件数 ÷3。判为AI时准确率 = 真实AI文本数 ÷ 所有被判为AI的文本数。平衡准确率 =（AI文本检出率 + 人工侧识别率）÷2。AUC 与阈值无关，衡量模型把 AI 文本排在人工侧前面的整体能力。当前滑块只用于理解阈值取舍；论文与结果总表报告的是阈值 0.50 的固定结果。</p>
+    </div>
+  </section>
+  <!-- ============================== ARITHMETIC AUDIT ============================== -->
+  <section class="view" id="view-arith" role="tabpanel">
+    <div class="section-intro"><div><div class="eyebrow">AI ARENA · REAL EXTENSION EXPERIMENT</div><h2>Python统计 × 大模型算术复算</h2><p class="lede">把规则说清楚，模型就一定能按规则算对吗？五平台各3次独立新会话，使用同一冻结提示，对三篇真实AI首稿逐项计算句数、句长、汉字总数、方差、模板命中与密度。全部回传来自真实模型，不用模拟数据。</p></div><span class="badge warm">探索性工程预实验 · 15份有效回传</span></div>
+    <div class="arith-lead">
+      <article class="arith-question"><div class="eyebrow">THE SOFTWARE TESTING QUESTION</div><h3>“知道公式” ≠ “忠实执行”</h3><p>提示要求不使用代码解释器、计算器、搜索或外部工具，最终只给一个可解析JSON。金标由独立Python程序按中文分句、Unicode汉字计数、22词固定模板表和样本方差公式算出。这段对照把<strong>格式服从、事实正确、内部算式一致</strong>拆成不同断言：一个回答可以格式合规却算错，也可以自洽地复算出错误口径。</p></article>
+      <aside class="panel arith-duty"><h3>先看读法，不急着排名</h3><p><b>绝对正确</b>：字段与冻结金标一致才打✓。<br><b>严格结构</b>：字段类型齐全、len(lengths)=n、hits只列正次数。<br><b>内部一致</b>：用模型自己写出的中间值复算，只看是否忠实执行其自报值，不把错误洗成正确。</p></aside>
+    </div>
+    <div class="arith-section-label">01 · 十五份真实回传的五平台总账</div>
+    <div class="grid g4" id="arithStats"></div>
+    <div class="grid g2 pad">
+      <article class="panel arith-bars"><h3>字段绝对正确率：每平台九段 × 七字段</h3><p class="subnote">只报告本实验三个短文、一个提示、每平台三次的描述性结果；不能当通用数学能力榜。</p><div id="arithRank"></div><p class="footnote">整条回复的三文段全部字段都对：<strong>DeepSeek 3/3、Kimi 1/3</strong>，其余平台0/3。严格结构上，DeepSeek、智谱、Kimi均为9/9文段；豆包6/9，千问6/9。</p></article>
+      <article class="panel"><h3>七个字段的准确分布：哪一步最容易错？</h3><p class="subnote">每格为该平台9个文段中正确的数量，颜色越深越接近9/9。</p><div id="arithHeat"></div><div class="arith-legend-note"><span>格内为正确文段数 / 9</span><span class="arith-gradation">低 <span id="arithGradation"></span> 高</span></div><p class="footnote">整场合计：命中总数38/45、命中词次38/45、D 35/45、n 34/45，而句长列表、汉字总数与V均只有24、24、22 / 45。模板词和总数较易，精确到每句汉字数和样本方差更难。</p></article>
+    </div>
+    <div class="arith-section-label">02 · 逐份回传审计：点选任意平台与重复轮</div>
+    <div class="panel">
+      <div class="chart-top"><div><h3>十五次回传，逐字段对照冻结金标</h3><p class="subnote">按钮分数为该次回传三文段共21个字段中答对的数量；点击可查看模型原始值、冻结金标以及内部一致性标记。原始回传、截图和元数据保存在扩展实验目录。</p></div></div>
+      <div id="arithResponses" aria-label="回传选择器"></div>
+      <div id="arithDetail" aria-live="polite"></div>
+    </div>
+    <div class="arith-takeaway">
+      <article><b><span class="platform-dot" style="background:#d35e6e"></span>智谱：公式大体对，分句会漂移</b><p>R1的A、B两段方差算错（256.1837 vs 256.2857；30.6806 vs 33.5）；R2和R3基本改为对自己的句长分句表算对方差，但分句本身多次错读，结果V与总数变化。内部V可复算7/9段，绝对正确只有4/9段。</p></article>
+      <article><b><span class="platform-dot" style="background:#2f937f"></span>Kimi：句长和方差全对，漏掉一个“而非”陷阱</b><p>三轮回传的n、句长列表、汉字总数、V全部与金标一致；但R2、R3的A段多报了“而是”一次，导致hits、hit_total、D三字段连错。它按自己错误命中的3次正确算出D=0.4286，所以内部一致9/9，却不等同事实正确。</p></article>
+      <article><b><span class="platform-dot" style="background:#2f6fa8"></span>豆包与千问：分段/计数失准，方差也不能复算</b><p>豆包三轮平均仅19/63字段正确，句长列表、汉字总数、V全错，V按自报句长复算0/9；千问三轮24/63，B段每次给9句却只列8个长度，D有时连自己的命中总数÷n也除错。二者的内部一致率并不能挽救绝对正确率。</p></article>
+    </div>
+    <div class="callout"><strong>边界：</strong>①仅三篇真实AI首稿（A为成长议论文、B为科普、C为荷塘散文），不是人工写作，也不是标准数学题库；②每平台同提示独立新会话仅3次，网页模型标签和默认模式可能更新，Kimi R1有一次传输重发，均记录在元数据；③预实验只说明“在本任务上是否按规则做对”的有限工程信号，不构成模型总体智力、同源能力或跨任务可靠性结论。正式推广需扩大底稿/题型、冻结版本并预注册。④原始回传不改错字、不替换答案；分数是事后按预先冻结金标计算。</div>
+  </section>
+  <div class="footer"><div><strong>AI Arena · 大模型生成与检测评测工作台</strong>　｜　数据来自真实实验明细与冻结金标；描述性对照不等同通用模型排名。</div><div><a href="downloads/report.pdf">正文 PDF</a><a href="downloads/metrics-and-methods.md">字段与复算</a><a href="https://github.com/Lyx-maker6/ai-arena-eval-workbench#readme">GitHub 仓库</a></div></div>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="arith_data.js"></script>
+<script src="arith.js"></script>
+</body>
+</html>
