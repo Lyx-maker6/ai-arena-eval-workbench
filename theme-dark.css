@@ -239,6 +239,11 @@ button{color:inherit}
   .panel{padding:19px 16px}
   .controls{align-items:flex-start}
   .arith-resp-grid,.metricgrid{grid-template-columns:1fr 1fr}
+  .grid.g2{grid-template-columns:minmax(0,1fr)}
+  .arith-bars{min-width:0}
+  .arith-bars .rankrow{grid-template-columns:72px minmax(0,1fr) 104px;gap:8px}
+  .arith-bars .val{min-width:0;font-size:11px;line-height:1.4;white-space:normal}
+  #arithHeat{max-width:100%;overflow-x:auto}
   .footer{line-height:1.9}
 }
 
