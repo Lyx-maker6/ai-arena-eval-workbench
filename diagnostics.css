@@ -1,0 +1,67 @@
+/* 扩展实验04 · 特征消融与标点反事实（冻结模型的两项诊断） */
+#view-diagnostics .badge{white-space:normal;line-height:1.55}
+.diag-kpis{margin:3px 0 17px}
+.diag-kpi{min-height:138px}
+.diag-kpi .num{font-size:35px}
+.diag-kpi.alert{border-color:#533044;background:linear-gradient(145deg,rgba(58,29,43,.92),rgba(17,22,37,.96))}
+.diag-kpi.warn{border-color:#5a452d;background:linear-gradient(145deg,rgba(46,36,24,.92),rgba(17,22,37,.96))}
+.diag-panel{margin-bottom:17px}
+.diag-seg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.diag-seg .segbtn{border:1px solid #274259;border-radius:10px;padding:9px 13px;background:#0d1d2f;color:#9bb4ca;cursor:pointer;text-align:left;transition:.15s;min-width:158px}
+.diag-seg .segbtn b{display:block;font-size:13px;color:#dcebf8;margin-bottom:3px}
+.diag-seg .segbtn small{display:block;font-size:10.5px;color:#7f9ab3;font-variant-numeric:tabular-nums}
+.diag-seg .segbtn:hover{border-color:#3f8195;background:#11283d}
+.diag-seg .segbtn.active{border-color:#39d9c8;background:linear-gradient(145deg,rgba(26,86,95,.52),rgba(13,33,50,.94));box-shadow:0 0 0 1px rgba(57,217,200,.15),0 8px 18px rgba(0,0,0,.18)}
+.diag-seg .segbtn.active b{color:#e9fffc}
+.diag-seg .segbtn.active small{color:#8de9dd}
+.diag-ab-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:17px;align-items:start}
+.diag-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.diag-mcell{padding:10px 10px 9px;border:1px solid #213b51;border-radius:10px;background:linear-gradient(155deg,rgba(21,44,64,.75),rgba(10,24,38,.88));min-width:0}
+.diag-mcell span{display:block;color:#849fb8;font-size:10.5px;line-height:1.45;min-height:30px}
+.diag-mcell b{display:block;color:#eaf4ff;font:700 21px/1.25 Consolas,"Courier New",monospace;white-space:nowrap}
+.diag-mcell.hot b{color:#ff9bb0}
+.diag-mcell.good b{color:#63e5d7}
+.diag-mcell.warn b{color:#ffd08c}
+.diag-note{color:#afc4d7;font-size:12.5px;line-height:1.85;margin:13px 0 0}
+.diag-note strong{color:#eff7ff}
+.diag-formula{margin-top:0;margin-bottom:13px}
+.diag-cm{margin-top:11px;display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:#89a5bd}
+.diag-cm code{background:#0a1e30;border:1px solid #24445a;border-radius:6px;padding:4px 8px;color:#bfe7e1;font-family:Consolas,"Courier New",monospace}
+.diag-compare{margin-top:14px}
+.diag-compare table.data th,.diag-compare table.data td{padding:7px 9px;text-align:center;white-space:nowrap}
+.diag-compare table.data td:first-child,.diag-compare table.data th:first-child{text-align:left}
+.diag-compare .rowactive td{background:rgba(35,101,110,.28);color:#edfffc}
+.diag-compare td small{display:block;color:#7896af;font-size:10px;font-weight:400}
+.diag-varbox{padding:14px 16px 13px;border:1px solid #28465c;border-radius:12px;background:linear-gradient(110deg,#11263a,#0e1d30);margin:2px 0 13px}
+.diag-varbox .segbtn{flex:1;min-width:145px}
+.diag-varbox .segbtn small{white-space:normal;line-height:1.55}
+.diag-varbox .segbtn.alert small{color:#ffa3b4}
+.diag-ruleline{display:flex;flex-wrap:wrap;gap:6px 16px;color:#819eb8;font-size:11.5px;line-height:1.7;margin:0 0 10px}
+.diag-ruleline b{color:#d9e9f6;font-weight:600}
+.diag-punct-tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 13px;align-items:center}
+.diag-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,112,143,.35);background:rgba(255,112,143,.09);color:#ffbdca;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600}
+.diag-pill.teal{border-color:rgba(56,216,197,.3);background:rgba(56,216,197,.07);color:#79e8dc}
+.diag-delta{display:inline-block;margin-left:7px;padding:2px 6px;border-radius:5px;font-size:9.5px;font-weight:700;vertical-align:1px}
+.diag-delta.new{color:#ffe0a0;background:rgba(255,189,104,.13);border:1px solid rgba(255,189,104,.34)}
+.diag-delta.cleared{color:#7ceade;background:rgba(56,216,197,.1);border:1px solid rgba(56,216,197,.26)}
+.diag-rows-note{display:flex;flex-wrap:wrap;gap:8px 18px;color:#8ea9c0;font-size:12px;margin:7px 0 10px}
+.diag-rows-note b{color:#e8f2fb}
+.diag-insights{margin-top:17px}
+.diag-insights .insight{padding:17px 18px}
+.diag-insights .insight h3{font-size:14px}
+.diag-insights .insight p{font-size:12.2px;line-height:1.8;margin-bottom:0}
+.diag-insights .insight b{color:#e9f2fb}
+.diag-bottom-note{margin-top:16px}
+.diag-links a{font-weight:700}
+@media(max-width:1050px){.diag-ab-grid{grid-template-columns:1fr}.diag-metrics{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){.diag-metrics{grid-template-columns:repeat(2,1fr)}.diag-seg .segbtn{flex:1}.diag-kpi .num{font-size:29px}}
+@media(max-width:520px){.diag-seg .segbtn{min-width:130px}.diag-row-extra{display:none}}
+
+/* 第8个导航页签：维持单行、紧凑字距，小屏仍沿用横向滚动 */
+.topnav-inner{gap:4px;padding-left:18px;padding-right:18px}
+.topnav-inner .brandmark{padding-right:13px;margin-right:2px;font-size:11.5px}
+.topnav-inner .tabbtn{padding-left:11px;padding-right:11px;font-size:12.5px}
+@media(max-width:760px){.topnav-inner .tabbtn{padding:8px 12px}}
+#view-overview .linkgrid.six{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:960px){#view-overview .linkgrid.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#view-overview .linkgrid.six{grid-template-columns:1fr}}

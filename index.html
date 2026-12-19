@@ -11,16 +11,17 @@
   <link rel="stylesheet" href="arith.css">
   <link rel="stylesheet" href="theme-dark.css">
   <link rel="stylesheet" href="external.css">
+  <link rel="stylesheet" href="diagnostics.css">
 </head>
 <body>
 <header class="top">
   <div class="hero">
     <div class="kicker">软件测试课程 · 大模型生成与检测评测 · 真实实验结果审阅</div>
     <h1>AI Arena<br>大模型生成与检测评测工作台</h1>
-    <p class="sub">五平台 · 五类写作任务 · 多轮改写 · 探索性来源判别 · 真实算术复算 · 公版名家外部误报压力</p>
+    <p class="sub">五平台 · 五类写作任务 · 多轮改写 · 探索性来源判别 · 真实算术复算 · 外部误报压力 · 消融与标点反事实</p>
     <div class="meta"><span><b>作者</b>　卢昱萱</span><span><b>学号</b>　2024405943</span><span><b>班级</b>　24级3班</span><span><b>数据快照</b>　2026-12-19</span><span><b>离线可用</b>　无需联网</span></div>
     <div class="hero-actions">
-      <a class="pill-link gold" href="downloads/report.pdf" target="_blank">打开 29 页正文 PDF ↗</a>
+      <a class="pill-link gold" href="downloads/report.pdf" target="_blank">打开 34 页正文 PDF ↗</a>
       <a class="pill-link" href="downloads/evaluation-results.xlsx">打开结果总表 XLSX ↗</a>
       <a class="pill-link" href="https://github.com/Lyx-maker6/ai-arena-eval-workbench#readme">返回材料导航 ↗</a>
     </div>
@@ -33,15 +34,16 @@
     <button class="tabbtn" data-view="quality" role="tab" aria-selected="false">首稿：文风与质量</button>
     <button class="tabbtn" data-view="relation" role="tab" aria-selected="false">H0 × Q：两种证据</button>
     <button class="tabbtn" data-view="rewrite" role="tab" aria-selected="false">改写：多轮与指令</button>
-    <button class="tabbtn" data-view="classifier" role="tab" aria-selected="false">来源判别：读懂总体指标</button>
-    <button class="tabbtn" data-view="arith" role="tab" aria-selected="false">算术复算：规则执行审计</button>
+    <button class="tabbtn" data-view="classifier" role="tab" aria-selected="false">来源判别：总体指标</button>
+    <button class="tabbtn" data-view="arith" role="tab" aria-selected="false">算术复算：规则审计</button>
     <button class="tabbtn" data-view="external" role="tab" aria-selected="false">外部误报压力：名家纯人工</button>
+    <button class="tabbtn" data-view="diagnostics" role="tab" aria-selected="false">诊断：消融与标点反事实</button>
   </div>
 </nav>
 <main>
   <!-- ============================== OVERVIEW ============================== -->
   <section class="view active" id="view-overview" role="tabpanel">
-    <div class="section-intro"><div><div class="eyebrow">AT A GLANCE</div><h2>先看结论，再动手筛数据</h2><p class="lede">这个平台把报告里的数字变成可切换、可悬停的图表。五个平台使用统一配色：<span id="overviewLegend" class="legend-inline"></span></p></div><span class="badge">11 张报告插图 · 13 张工作表 · 29 页报告</span></div>
+    <div class="section-intro"><div><div class="eyebrow">AT A GLANCE</div><h2>先看结论，再动手筛数据</h2><p class="lede">这个平台把报告里的数字变成可切换、可悬停的图表。五个平台使用统一配色：<span id="overviewLegend" class="legend-inline"></span></p></div><span class="badge">13 张报告插图 · 18 张工作表 · 34 页报告</span></div>
     <div class="grid g4">
       <div class="stat" style="--c:#39d9c8"><div class="num">111<small>篇主分析有效正文</small></div><div class="label">五平台真实实验底稿</div><div class="desc">另有手写原稿 H 1 篇作参照，合计 112 篇；归档含旧入口共 113 篇。</div></div>
       <div class="stat" style="--c:#67b7ff"><div class="num">5 × 5 × 2</div><div class="label">五平台 × 五类写作 × 两轮</div><div class="desc">50 篇首稿评测底座，测量 V、D、S、H0 与 Q。</div></div>
@@ -51,6 +53,7 @@
     <div class="callout teal"><strong>新增真实实验 · Python统计 × 大模型算术：</strong>五平台各3次独立新会话、同一冻结提示、每次核算A/B/C三篇的7个字段。15份有效回传的 <strong>215/315 = 68.25%</strong> 字段与金标一致，但只有 <strong>20/45</strong> 文段七字段全对。<a href="#arith" onclick="document.querySelector('[data-view=arith]').click();return false;" style="font-weight:800;color:#165d68">打开算术复算审计 →</a></div>
     <div class="callout teal"><strong>已完成真实扩展 · 同题重复生成稳定性：</strong>五平台 × 成长议论文/人工智能科普 × <strong>每格四轮回传</strong>，主分析 <strong>40 份</strong>。成长底稿V的CV为0.086—0.217；科普底稿DeepSeek仅0.047，千问、豆包达0.985、0.972。四轮并未形成固定文风常数；豆包2篇超字数、Kimi R4换号等边界与逐轮原值一并保留。<a href="#rewrite" onclick="document.querySelector('[data-view=rewrite]').click();return false;" style="font-weight:800;color:#165d68">查看四轮轨迹 →</a></div>
     <div class="callout red"><strong>新增真实扩展 · 公版名家外部误报压力：</strong>把冻结的 V+D 模型原样用于 <strong>30篇 / 16位</strong>中国近现代公版名家纯人工文本（384—3590汉字）：<strong>23篇被误判为AI，误报率76.67%</strong>（Wilson 95% CI 59.07%—88.21%），仅7篇未被误报。12位作者送检作品全部被标为AI；分数几乎随V同向上升（Spearman ρ=0.997）。这是对特定压力集的外部探索，不是无偏误报率，更不能作为作者使用AI的证据。<a href="#external" onclick="document.querySelector('[data-view=external]').click();return false;" style="font-weight:800;color:#ffd3da!important">查看外部压力审计 →</a></div>
+    <div class="callout"><strong>新增诊断实验 · 同一个冻结 V+D 模型的两项追问：</strong>① 同一102条训练文本、同阈值0.50，只改输入特征：仅 V 内部 AUC 0.791，外部误报却达25/30（83.3%）；仅 D 内部 AUC 仅0.451、AI召回仅42.4%，外部误报4/30（13.3%）是低召回换来的，不是更安全。② 模型与汉字词语完全不动，仅把145处分号改成逗号，名家误报由23/30升到<strong>28/30（93.33%）</strong>并新增5例；改成等价句号则逐篇完全一致。低维统计分数高度依赖句界与预处理，不能把单次高分当作作者身份证据。<a href="#diagnostics" onclick="document.querySelector('[data-view=diagnostics]').click();return false;" style="font-weight:800;color:#5ce7d9">打开消融与标点反事实诊断 →</a></div>
     <div class="grid g2 pad">
       <article class="panel"><h3>均衡 H0：五文体等权的平台均值</h3><p class="subnote">0—100 的相对指数，只在对应文体内有意义；这里是五文体均值，不是“像人概率”。</p><div id="ovH0" class="rankrows"></div><p class="footnote">加权敏感性：把话术权重调高，智谱可反超千问；把句法权重调高，豆包可超过 Kimi。分组方向较稳，相邻名次不稳健。</p></article>
       <article class="panel"><h3>任务质量 Q：五文体等权的平台均值</h3><p class="subnote">满分 100，仅 62 份量表评分；越低不一定“更 AI”，越高也不代表文风更自然。</p><div id="ovQ" class="rankrows"></div><div class="callout teal"><strong>两种证据：</strong>25 个“文体×平台”均值单元上，H0 与 Q 的 Pearson r = −0.077、Spearman ρ = −0.048。</div></article>
@@ -68,6 +71,7 @@
       <button class="jump" data-jump="classifier"><span class="n">04 / UNDERSTAND</span><b>读懂总体指标</b><small>拖动阈值，实时看混淆矩阵与七项指标怎么变；先看“不是一一配对”。</small></button>
       <button class="jump" data-jump="arith"><span class="n">05 / AUDIT</span><b>审计规则执行</b><small>15份真实回传逐条对照金标；格式合规、事实正确、内部算术自洽分开看。</small></button>
       <button class="jump" data-jump="external"><span class="n">06 / STRESS</span><b>外部误报压力测试</b><small>30篇公版名家纯人工散文逐篇查看 V、D、冻结 AI 概率；移动阈值观察误报尾部与作者/篇幅分层。</small></button>
+      <button class="jump" data-jump="diagnostics"><span class="n">07 / DIAGNOSE</span><b>消融与标点反事实</b><small>切换仅 V、仅 D、V+D 看内部召回与外部误报的取舍；再只动全角标点，看句界如何重写整篇分数。</small></button>
     </div></div>
   </section>
 
@@ -211,7 +215,51 @@
     </div>
     <div class="callout red ext-bottom-note"><strong>一句话结论：</strong>在内部102篇上有有限区分信号，并不等于能外推到真实人类的丰富写作。冻结V+D模型对中国公版名家纯人工原作的误报是<strong>23/30（76.67%，Wilson95%CI59.07%—88.21%）</strong>；它提示应同时报告误报率、置信区间、特征依赖和分布差异，并在部署前用独立目标人群数据重训、验证、预注册阈值。<span class="ext-links">　<a href="downloads/external-misreport-report.pdf" target="_blank">打开5页外部压力专题报告 ↗</a>　·　<a href="downloads/report.pdf#page=21" target="_blank">主报告4.7节（第21页起）↗</a>　·　<a href="downloads/external-misreport-scores.csv" target="_blank">30篇评分明细CSV ↗</a></div></div>
   </section>
-  <div class="footer"><div><strong>AI Arena · 大模型生成与检测评测工作台</strong>　｜　数据来自真实实验明细与冻结金标；描述性对照不等同通用模型排名。</div><div><a href="downloads/report.pdf">29页正文 PDF</a><a href="downloads/metrics-and-methods.md">字段与复算</a><a href="https://github.com/Lyx-maker6/ai-arena-eval-workbench#readme">材料导航</a></div></div>
+  <!-- ============================== DIAGNOSTICS: ABLATION & PUNCTUATION COUNTERFACTUAL ============================== -->
+  <section class="view" id="view-diagnostics" role="tabpanel">
+    <div class="section-intro"><div><div class="eyebrow">FROZEN MODEL · ABLATION &amp; PUNCTUATION COUNTERFACTUAL</div><h2>模型靠什么判别，标点又能改变什么？</h2><p class="lede">两项追问都直接针对同一个已冻结的 V+D 模型，且是看到原始压力集结果之后的<strong>探索性诊断</strong>：① 沿同一批102条训练文本、同一标签与阈值0.50，只改变输入特征，看仅 V、仅 D 与 V+D 各自的内部召回和外部误报；② 固定原 V+D 参数与汉字词语，只逐一替换全角标点，看句界定义是否就能移动一整篇的分数。</p></div><span class="badge red">探索性诊断 · 阈值0.50不变 · 不改选主模型 · 派生标点稿不是新独立样本</span></div>
+
+    <div class="grid g4 diag-kpis">
+      <div class="stat diag-kpi" style="--c:#67b7ff"><div class="num">0.791<small>仅 V 的内部AUC</small></div><div class="label">一个特征就有判别排序，但不是更安全的模型</div><div class="desc">仅 V 与 V+D 内部汇总指标相同（均判对63/102，但逐篇有6/102硬判不同，错误数相抵）；仅 V 的内部 AUC 更高，外部误报却升到 <strong>25/30（83.3%）</strong>，比 V+D 多两例。</div></div>
+      <div class="stat diag-kpi warn" style="--c:#ffbd68"><div class="num">42.4%<small>仅 D 的内部AI召回</small></div><div class="label">仅 D 的低误报是少判AI换来的</div><div class="desc">仅 D 内部 AUC 仅 <strong>0.451</strong>（低于随机），漏掉57篇AI；外部误报4/30（13.3%）看似更低，却不能当更稳妥的独立判据，更不能据此改用仅 D。</div></div>
+      <div class="stat diag-kpi alert" style="--c:#ff708f"><div class="num">93.3%<small>仅把分号换成逗号</small></div><div class="label">145处分号决定句界，重写整篇分数</div><div class="desc">模型、汉字、词语都没变；仅把145处分号（24篇）换成逗号，名家误报由 <strong>23/30 → 28/30</strong>，原23例无一解除，新增 E03、E04、E12、E13、E17 五篇。</div></div>
+      <div class="stat diag-kpi" style="--c:#39d9c8"><div class="num">0<small>/30 极端反向对照</small></div><div class="label">全部逗号换句号：分数骤降，但不是规避建议</div><div class="desc">2,584处逗号变句号后 V 中位18.49、误报0/30；但这是不自然的碎片化派生文本，只说明模型对句界高度敏感，不能当写作建议或“模型通过检验”。</div></div>
+    </div>
+
+    <article class="panel diag-panel">
+      <h3>特征消融：同一套训练，只改变输入特征</h3>
+      <p class="subnote">内部指标使用留一法，每折都只用训练部分重新标准化并拟合逻辑回归；外部指标用102条上的全量重拟合参数，对外部30篇公版名家原文原样评分。所有模型都用阈值0.50。点选一种特征设定查看其召回、特异度、AUC、混淆矩阵与外部代价；V+D 始终是预先分析的主口径。</p>
+      <div class="diag-seg" id="diagModels" aria-label="选择特征消融模型"></div>
+      <div class="diag-ab-grid">
+        <div><div class="ext-formula diag-formula" id="diagModelFormula"></div><div class="diag-metrics" id="diagModelMetrics"></div><div class="diag-cm" id="diagModelCm"></div></div>
+        <div><p class="diag-note" id="diagModelNarrative"></p><div class="callout teal" style="margin:12px 0 0"><strong>读图顺序：</strong>先看仅 D 的召回与AUC，再看仅 V 的外部误报。只报一个外部低误报，或只看一个内部高AUC，都会隐藏代价。</div></div>
+      </div>
+      <div class="tablewrap diag-compare"><table class="data" id="diagCompare"><thead><tr><th>特征模型</th><th>内部准确率</th><th>AI召回率</th><th>人工侧特异度</th><th>内部ROC-AUC</th><th>外部30篇误报</th></tr></thead><tbody></tbody></table></div>
+      <p class="footnote">注：102条内部材料中AI正类99条、人工侧3条，四个指标并不独立；仅 V 与 V+D 的汇总指标相同只是不同错误相抵，不能据此称两种模型等价。外部只有纯人工类，只能比较单侧误报，不能计算外部准确率、AI召回率或AUC。全量重拟合V+D与前面原冻结模型的逐篇外部概率最大绝对差约4.83×10⁻¹¹，是数值复算误差。</p>
+    </article>
+
+    <article class="panel diag-panel">
+      <div class="chart-top"><div><h3>标点反事实：文字不变，只换全角标点，误报率能从0%到93.3%</h3><p class="subnote">固定同一个 V+D 模型与原30篇公版名家正文；只做一一对应、可逆可审计的全角标点替换，再按同一冻结规则重新分句并计算 V、D。替换未增删任何汉字或词语，也未让任何模型生成、改写或润色这些原文。</p></div></div>
+      <h4 style="margin:11px 0 6px;color:#dcebf5;font-size:13px">点选一种标点情形：</h4>
+      <div class="diag-seg diag-varbox" id="diagVariants" aria-label="选择标点反事实情形"></div>
+      <div class="diag-ruleline"><span><b>当前变换：</b><span id="diagRule"></span></span><span>替换全角标点 <b id="diagReplaced"></b> 处</span><span>涉及 <b id="diagAffected"></b> 篇</span><span>汉字序列与模板命中总数均保持不变</span></div>
+      <div class="metricgrid" id="diagPunctMetrics"></div>
+      <p class="callout red" id="diagPunctLive" style="margin:11px 0 10px" aria-live="polite"></p>
+      <div class="diag-punct-tags" id="diagDeltaTags"></div>
+      <div class="diag-rows-note" id="diagRowsNote"></div>
+      <div id="diagRows" class="ext-rows" aria-live="polite"></div>
+      <p class="footnote">读法：每个圆点是一位公版名家的一篇纯人工原文；行序沿原始AI概率排名，红点=当前情形下被误报为AI，绿点=未误报，金色虚线为固定阈值0.50。概率只表示冻结模型在训练分布中的连续输出，不是“作者用了AI”的概率。标点变体是从同一批原文派生的压力对象，不是新的独立样本，也不代表自然编辑后的文本；Wilson区间只描述这30篇的计数不确定性，不解决目的性选样和版本混杂。</p>
+    </article>
+
+    <div class="grid g3 diag-insights">
+      <article class="insight" style="--c:#67b7ff"><div class="idx">DIAGNOSIS 01 · V是主要判别轴</div><h3>“更复杂”不等于内部更好，更不等于外部稳健</h3><p>仅 V 在内部已取得与 V+D 相同的汇总准确率/召回/特异度，<b>内部AUC 0.791高于0.737</b>，但两种模型仍有<b>6/102</b>逐篇硬判不同，只是错误数相抵；仅 V 的外部误报<b>25/30（83.3%）</b>，比 V+D 更多。特征多少不是好坏保证，内部排序与外部代价也要分开报告。</p></article>
+      <article class="insight" style="--c:#ffbd68"><div class="idx">DIAGNOSIS 02 · 低误报的代价</div><h3>仅 D 的 13.3% 是“少判AI”，不是更安全的检测器</h3><p>仅 D 内部只召回<b>42.4%</b>的AI文本，漏掉<b>57/99</b>篇；AUC<b>0.451</b>低于随机排序。外部误报确实降到<b>4/30</b>（E24、E25、E26、E29），但若用“是否只输出AI”来挑选模型，再把同一个外部集当成绩，就是选择性报告。主结果仍保留原V+D。</p></article>
+      <article class="insight" style="--c:#a48df5"><div class="idx">DIAGNOSIS 03 · 句界就是分数的一部分</div><h3>仅换标点，已足以改变AI概率和误报尾部</h3><p>把<b>145处分号换成逗号</b>后新增5例误报、中位概率0.8646→<b>0.9764</b>；升级为句号则逐篇不变，验证了“分号与句号同类句界”的预期。反向全换句号虽降至0/30，却产生不自然碎片，<b>不能当作规避建议或模型已通过检验</b>。分数依赖原始标点与预处理，不能当作者身份证据。</p></article>
+    </div>
+
+    <div class="callout red diag-bottom-note"><strong>一句话结论：</strong>把冻结 V+D 模型拆开，V 承担主要判别信号，D 单独低误报其实伴随低召回与低于随机的AUC；把模型与汉字都冻住，仅改变分句用的全角标点，误报就可在0/30至28/30之间变化。故内部高判对率、外部低误报或单次高分都不能单独当鉴伪依据；必须同时报告特征消融的召回代价、句界/预处理版本和外部误报区间，并在独立目标人群上预注册验证，不能据这些事后诊断改选特征或阈值。<span class="diag-links">　<a href="downloads/diagnostics-report.pdf" target="_blank">打开5页消融与标点专题报告 ↗</a>　·　<a href="downloads/report.pdf#page=24" target="_blank">主报告4.8—4.9节（第24页起）↗</a>　·　<a href="downloads/diagnostics-summary.json" target="_blank">汇总JSON ↗</a>　·　<a href="downloads/evaluation-results.xlsx" target="_blank">结果总表（18表）↗</a></span></div>
+  </section>
+  <div class="footer"><div><strong>AI Arena · 大模型生成与检测评测工作台</strong>　｜　数据来自真实实验明细与冻结金标；描述性对照不等同通用模型排名。</div><div><a href="downloads/report.pdf">34页正文 PDF</a><a href="downloads/metrics-and-methods.md">字段与复算</a><a href="https://github.com/Lyx-maker6/ai-arena-eval-workbench#readme">材料导航</a></div></div>
 </main>
 <div class="tip" id="tip" role="tooltip"></div>
 <script src="data.js"></script>
@@ -221,5 +269,7 @@
 <script src="arith.js"></script>
 <script src="external_data.js"></script>
 <script src="external.js"></script>
+<script src="diagnostics_data.js"></script>
+<script src="diagnostics.js"></script>
 </body>
 </html>
