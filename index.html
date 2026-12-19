@@ -12,18 +12,19 @@
   <link rel="stylesheet" href="theme-dark.css">
   <link rel="stylesheet" href="external.css">
   <link rel="stylesheet" href="diagnostics.css">
+  <link rel="stylesheet" href="robustness.css">
 </head>
 <body>
 <header class="top">
   <div class="hero">
     <div class="kicker">软件测试课程 · 大模型生成与检测评测 · 真实实验结果审阅</div>
     <h1>AI Arena<br>大模型生成与检测评测工作台</h1>
-    <p class="sub">五平台 · 五类写作任务 · 多轮改写 · 探索性来源判别 · 真实算术复算 · 外部误报压力 · 消融与标点反事实</p>
+    <p class="sub">五平台 · 五类写作任务 · 多轮改写 · 探索性来源判别 · 真实算术复算 · 外部误报压力 · 消融与标点反事实 · 阈值—基线—剂量审计</p>
     <div class="meta"><span><b>作者</b>　卢昱萱</span><span><b>学号</b>　2024405943</span><span><b>班级</b>　24级3班</span><span><b>数据快照</b>　2026-12-19</span><span><b>离线可用</b>　无需联网</span></div>
     <div class="hero-actions">
-      <a class="pill-link gold" href="downloads/report.pdf" target="_blank">打开 34 页正文 PDF ↗</a>
-      <a class="pill-link" href="downloads/evaluation-results.xlsx">打开结果总表 XLSX ↗</a>
-      <a class="pill-link" href="https://github.com/Lyx-maker6/ai-arena-eval-workbench#readme">返回材料导航 ↗</a>
+      <a class="pill-link gold" href="../01_实验报告/卢昱萱_2024405943_大模型评测实验报告_正文.pdf" target="_blank">打开 40 页正文 PDF ↗</a>
+      <a class="pill-link" href="../02_结果与核对/24级3班-个人-卢昱萱-大模型评测结果总表.xlsx">打开结果总表 XLSX ↗</a>
+      <a class="pill-link" href="../00_材料导航.html">返回材料导航 ↗</a>
     </div>
   </div>
 </header>
@@ -38,12 +39,13 @@
     <button class="tabbtn" data-view="arith" role="tab" aria-selected="false">算术复算：规则审计</button>
     <button class="tabbtn" data-view="external" role="tab" aria-selected="false">外部误报压力：名家纯人工</button>
     <button class="tabbtn" data-view="diagnostics" role="tab" aria-selected="false">诊断：消融与标点反事实</button>
+    <button class="tabbtn" data-view="robustness" role="tab" aria-selected="false">稳健性：阈值·基线·剂量</button>
   </div>
 </nav>
 <main>
   <!-- ============================== OVERVIEW ============================== -->
   <section class="view active" id="view-overview" role="tabpanel">
-    <div class="section-intro"><div><div class="eyebrow">AT A GLANCE</div><h2>先看结论，再动手筛数据</h2><p class="lede">这个平台把报告里的数字变成可切换、可悬停的图表。五个平台使用统一配色：<span id="overviewLegend" class="legend-inline"></span></p></div><span class="badge">13 张报告插图 · 18 张工作表 · 34 页报告</span></div>
+    <div class="section-intro"><div><div class="eyebrow">AT A GLANCE</div><h2>先看结论，再动手筛数据</h2><p class="lede">这个平台把报告里的数字变成可切换、可悬停的图表。五个平台使用统一配色：<span id="overviewLegend" class="legend-inline"></span></p></div><span class="badge">16 张报告插图 · 22 张工作表 · 40 页报告</span></div>
     <div class="grid g4">
       <div class="stat" style="--c:#39d9c8"><div class="num">111<small>篇主分析有效正文</small></div><div class="label">五平台真实实验底稿</div><div class="desc">另有手写原稿 H 1 篇作参照，合计 112 篇；归档含旧入口共 113 篇。</div></div>
       <div class="stat" style="--c:#67b7ff"><div class="num">5 × 5 × 2</div><div class="label">五平台 × 五类写作 × 两轮</div><div class="desc">50 篇首稿评测底座，测量 V、D、S、H0 与 Q。</div></div>
@@ -54,6 +56,7 @@
     <div class="callout teal"><strong>已完成真实扩展 · 同题重复生成稳定性：</strong>五平台 × 成长议论文/人工智能科普 × <strong>每格四轮回传</strong>，主分析 <strong>40 份</strong>。成长底稿V的CV为0.086—0.217；科普底稿DeepSeek仅0.047，千问、豆包达0.985、0.972。四轮并未形成固定文风常数；豆包2篇超字数、Kimi R4换号等边界与逐轮原值一并保留。<a href="#rewrite" onclick="document.querySelector('[data-view=rewrite]').click();return false;" style="font-weight:800;color:#165d68">查看四轮轨迹 →</a></div>
     <div class="callout red"><strong>新增真实扩展 · 公版名家外部误报压力：</strong>把冻结的 V+D 模型原样用于 <strong>30篇 / 16位</strong>中国近现代公版名家纯人工文本（384—3590汉字）：<strong>23篇被误判为AI，误报率76.67%</strong>（Wilson 95% CI 59.07%—88.21%），仅7篇未被误报。12位作者送检作品全部被标为AI；分数几乎随V同向上升（Spearman ρ=0.997）。这是对特定压力集的外部探索，不是无偏误报率，更不能作为作者使用AI的证据。<a href="#external" onclick="document.querySelector('[data-view=external]').click();return false;" style="font-weight:800;color:#ffd3da!important">查看外部压力审计 →</a></div>
     <div class="callout"><strong>新增诊断实验 · 同一个冻结 V+D 模型的两项追问：</strong>① 同一102条训练文本、同阈值0.50，只改输入特征：仅 V 内部 AUC 0.791，外部误报却达25/30（83.3%）；仅 D 内部 AUC 仅0.451、AI召回仅42.4%，外部误报4/30（13.3%）是低召回换来的，不是更安全。② 模型与汉字词语完全不动，仅把145处分号改成逗号，名家误报由23/30升到<strong>28/30（93.33%）</strong>并新增5例；改成等价句号则逐篇完全一致。低维统计分数高度依赖句界与预处理，不能把单次高分当作作者身份证据。<a href="#diagnostics" onclick="document.querySelector('[data-view=diagnostics]').click();return false;" style="font-weight:800;color:#5ce7d9">打开消融与标点反事实诊断 →</a></div>
+    <div class="callout teal"><strong>今晚新增 · 决策稳健性审计：</strong>把冻结 V+D 的同一组分数从阈值0.50抬到0.90，外部误报虽由23/30降到14/30，代价是内部AI召回由61.6%降至36.4%、漏检由38篇增至63篇。总字数、句数、平均句长的内部AUC仅0.384、0.256、0.519，追加总字数几乎不增V。<strong>R=2,000</strong>次随机剂量显示：145处分号只随机替换约一半，平均误报已由<strong>23.00升到26.69/30</strong>；风险逐步上升，不是只存在于全量替换的极端。<a href="#robustness" onclick="document.querySelector('[data-view=robustness]').click();return false;" style="font-weight:800;color:#5ce7d9">打开阈值·基线·剂量交互审计 →</a></div>
     <div class="grid g2 pad">
       <article class="panel"><h3>均衡 H0：五文体等权的平台均值</h3><p class="subnote">0—100 的相对指数，只在对应文体内有意义；这里是五文体均值，不是“像人概率”。</p><div id="ovH0" class="rankrows"></div><p class="footnote">加权敏感性：把话术权重调高，智谱可反超千问；把句法权重调高，豆包可超过 Kimi。分组方向较稳，相邻名次不稳健。</p></article>
       <article class="panel"><h3>任务质量 Q：五文体等权的平台均值</h3><p class="subnote">满分 100，仅 62 份量表评分；越低不一定“更 AI”，越高也不代表文风更自然。</p><div id="ovQ" class="rankrows"></div><div class="callout teal"><strong>两种证据：</strong>25 个“文体×平台”均值单元上，H0 与 Q 的 Pearson r = −0.077、Spearman ρ = −0.048。</div></article>
@@ -72,6 +75,7 @@
       <button class="jump" data-jump="arith"><span class="n">05 / AUDIT</span><b>审计规则执行</b><small>15份真实回传逐条对照金标；格式合规、事实正确、内部算术自洽分开看。</small></button>
       <button class="jump" data-jump="external"><span class="n">06 / STRESS</span><b>外部误报压力测试</b><small>30篇公版名家纯人工散文逐篇查看 V、D、冻结 AI 概率；移动阈值观察误报尾部与作者/篇幅分层。</small></button>
       <button class="jump" data-jump="diagnostics"><span class="n">07 / DIAGNOSE</span><b>消融与标点反事实</b><small>切换仅 V、仅 D、V+D 看内部召回与外部误报的取舍；再只动全角标点，看句界如何重写整篇分数。</small></button>
+      <button class="jump" data-jump="robustness"><span class="n">08 / STRESS-TEST</span><b>阈值、基线与风险剂量</b><small>拖动同一分数的工作点看误报与漏检互换；比较8个简单/增量模型；移动随机分号剂量看风险如何逐步上升。</small></button>
     </div></div>
   </section>
 
@@ -213,7 +217,7 @@
       <article class="insight" style="--c:#ffbd68"><div class="idx">MECHANISM 02 · 窄V边界</div><h3>训练AI短文的句长分布，被外推成“越长越像AI”</h3><p>训练AI V中位126.03、均值约176.36；3篇人工侧训练文仅33.50、43.98、89.21。模型于是把高V强烈推向AI。外部名家长句交替、分号分隔的长句很常见，V中位203.19，AI概率与V的Spearman高达<b>0.997</b>；D几乎救不回来。</p></article>
       <article class="insight" style="--c:#a48df5"><div class="idx">BOUNDARY 03 · 别把压力当鉴定</div><h3>它揭示的是模型失效，不是作者身份证据</h3><p>30篇是目的性选取的中国公版名家散文/随笔/演讲辞，并非随机代表所有名家或大学生；样本小、跨度大、年代/文体/篇幅混杂。外部只有纯人工类，<b>只报本压力集单侧误报率</b>，没有外部AI正类就不能算外部准确率、AI召回率、平衡准确率或AUC；更不能说作者使用AI或质量低。</p></article>
     </div>
-    <div class="callout red ext-bottom-note"><strong>一句话结论：</strong>在内部102篇上有有限区分信号，并不等于能外推到真实人类的丰富写作。冻结V+D模型对中国公版名家纯人工原作的误报是<strong>23/30（76.67%，Wilson95%CI59.07%—88.21%）</strong>；它提示应同时报告误报率、置信区间、特征依赖和分布差异，并在部署前用独立目标人群数据重训、验证、预注册阈值。<span class="ext-links">　<a href="downloads/external-misreport-report.pdf" target="_blank">打开5页外部压力专题报告 ↗</a>　·　<a href="downloads/report.pdf#page=21" target="_blank">主报告4.7节（第21页起）↗</a>　·　<a href="downloads/external-misreport-scores.csv" target="_blank">30篇评分明细CSV ↗</a></div></div>
+    <div class="callout red ext-bottom-note"><strong>一句话结论：</strong>在内部102篇上有有限区分信号，并不等于能外推到真实人类的丰富写作。冻结V+D模型对中国公版名家纯人工原作的误报是<strong>23/30（76.67%，Wilson95%CI59.07%—88.21%）</strong>；它提示应同时报告误报率、置信区间、特征依赖和分布差异，并在部署前用独立目标人群数据重训、验证、预注册阈值。<span class="ext-links">　<a href="../10_扩展实验/03_公共领域名家外部误报压力/专题报告_公版名家外部误报压力.pdf" target="_blank">打开5页外部压力专题报告 ↗</a>　·　<a href="../01_实验报告/卢昱萱_2024405943_大模型评测实验报告_正文.pdf#page=20" target="_blank">主报告4.7节（第20页起）↗</a>　·　<a href="../10_扩展实验/03_公共领域名家外部误报压力/结果/公版名家外部评分明细.csv" target="_blank">30篇评分明细CSV ↗</a></div></div>
   </section>
   <!-- ============================== DIAGNOSTICS: ABLATION & PUNCTUATION COUNTERFACTUAL ============================== -->
   <section class="view" id="view-diagnostics" role="tabpanel">
@@ -257,9 +261,89 @@
       <article class="insight" style="--c:#a48df5"><div class="idx">DIAGNOSIS 03 · 句界就是分数的一部分</div><h3>仅换标点，已足以改变AI概率和误报尾部</h3><p>把<b>145处分号换成逗号</b>后新增5例误报、中位概率0.8646→<b>0.9764</b>；升级为句号则逐篇不变，验证了“分号与句号同类句界”的预期。反向全换句号虽降至0/30，却产生不自然碎片，<b>不能当作规避建议或模型已通过检验</b>。分数依赖原始标点与预处理，不能当作者身份证据。</p></article>
     </div>
 
-    <div class="callout red diag-bottom-note"><strong>一句话结论：</strong>把冻结 V+D 模型拆开，V 承担主要判别信号，D 单独低误报其实伴随低召回与低于随机的AUC；把模型与汉字都冻住，仅改变分句用的全角标点，误报就可在0/30至28/30之间变化。故内部高判对率、外部低误报或单次高分都不能单独当鉴伪依据；必须同时报告特征消融的召回代价、句界/预处理版本和外部误报区间，并在独立目标人群上预注册验证，不能据这些事后诊断改选特征或阈值。<span class="diag-links">　<a href="downloads/diagnostics-report.pdf" target="_blank">打开5页消融与标点专题报告 ↗</a>　·　<a href="downloads/report.pdf#page=24" target="_blank">主报告4.8—4.9节（第24页起）↗</a>　·　<a href="downloads/diagnostics-summary.json" target="_blank">汇总JSON ↗</a>　·　<a href="downloads/evaluation-results.xlsx" target="_blank">结果总表（18表）↗</a></span></div>
+    <div class="callout red diag-bottom-note"><strong>一句话结论：</strong>把冻结 V+D 模型拆开，V 承担主要判别信号，D 单独低误报其实伴随低召回与低于随机的AUC；把模型与汉字都冻住，仅改变分句用的全角标点，误报就可在0/30至28/30之间变化。故内部高判对率、外部低误报或单次高分都不能单独当鉴伪依据；必须同时报告特征消融的召回代价、句界/预处理版本和外部误报区间，并在独立目标人群上预注册验证，不能据这些事后诊断改选特征或阈值。<span class="diag-links">　<a href="../10_扩展实验/04_特征消融与标点反事实/专题报告_模型消融与标点反事实.pdf" target="_blank">打开5页消融与标点专题报告 ↗</a>　·　<a href="../01_实验报告/卢昱萱_2024405943_大模型评测实验报告_正文.pdf#page=24" target="_blank">主报告4.8—4.9节（第24页起）↗</a>　·　<a href="../10_扩展实验/04_特征消融与标点反事实/结果/消融与标点反事实_汇总.json" target="_blank">汇总JSON ↗</a>　·　<a href="../02_结果与核对/24级3班-个人-卢昱萱-大模型评测结果总表.xlsx" target="_blank">结果总表（22表）↗</a></span></div>
   </section>
-  <div class="footer"><div><strong>AI Arena · 大模型生成与检测评测工作台</strong>　｜　数据来自真实实验明细与冻结金标；描述性对照不等同通用模型排名。</div><div><a href="downloads/report.pdf">34页正文 PDF</a><a href="downloads/metrics-and-methods.md">字段与复算</a><a href="https://github.com/Lyx-maker6/ai-arena-eval-workbench#readme">材料导航</a></div></div>
+  <!-- ============================== DECISION ROBUSTNESS AUDIT ============================== -->
+  <section class="view" id="view-robustness" role="tabpanel">
+    <div class="section-intro"><div><div class="eyebrow">DECISION ROBUSTNESS · THRESHOLD / BASELINE / DOSE</div><h2>更保守就更好吗？简单基线够不够？</h2><p class="lede">延伸诊断不再寻找新模型，而是审问旧模型的<strong>使用价值</strong>：① 沿同一组冻结 V+D 分数只移动判定阈值，能否同时少误报、少漏检？② V 的贡献是不是只是“字更多、句更多”？③ 不把标点全换掉，只随机改一部分分号，风险会否逐步上升？三项都是看到既有结果后的<strong>探索性审计</strong>，未新增独立训练/测试样本，主模型仍是原 V+D、主阈值仍是评分前冻结的 0.50。</p></div><span class="badge red rb-intro-badge">探索性审计 · 主阈值0.50不改 · 随机区间不是总体置信区间</span></div>
+
+    <div class="grid g4 rb-kpis">
+      <div class="stat rb-kpi alert" style="--c:#ff708f"><div class="num">23→14<small>/30 外部误报</small></div><div class="label">阈值 0.50→0.90：更保守不是“修好了”</div><div class="desc">名家误报减少9篇，但内部AI召回由 <strong>61.6%→36.4%</strong>（61→36/99），漏检由 <strong>38→63篇</strong>。人工侧仅3篇，特异度以1/3为台阶；调阈值只是重新分配错误。</div></div>
+      <div class="stat rb-kpi" style="--c:#39d9c8"><div class="num">0.791<small>仅V内部AUC</small></div><div class="label">V的贡献远不只是“字更多、句子更长”</div><div class="desc">总字数L的AUC仅0.384、句数N仅0.256（均低于随机0.5）；平均句长M 0.519。在V上追加L，L的标准化系数仅 <strong>−0.0127</strong>，汇总几乎完全不变。</div></div>
+      <div class="stat rb-kpi warn" style="--c:#ffbd68"><div class="num">13.3%<small>仅D的外部误报</small></div><div class="label">低误报的代价：AI召回仅42.4%、AUC 0.451</div><div class="desc">仅D外部误报4/30，却漏掉57/99篇AI，误报E24、E25、E26、E29；低误报不等于更安全。仅V外部仍误报25/30，V+D为23/30；三者均远未到可部署。</div></div>
+      <div class="stat rb-kpi alert" style="--c:#ff9a76"><div class="num">26.69<small>/30 平均误报</small></div><div class="label">只随机替换约一半分号，风险已整体上移</div><div class="desc"><strong>R=2,000</strong>次随机嵌套替换，k=72（49.7%）时模拟95%区间 <strong>25—28篇</strong>，已高于原始23篇；中位V均值203.19→256.37。全量145处为28.00/30。</div></div>
+    </div>
+
+    <article class="panel rb-panel">
+      <h3>① 阈值代价：同一组 V+D 分数，只换工作点，不换模型</h3>
+      <p class="subnote">内部是102条训练材料的留一预测概率（99 AI、3人工侧），外部是30篇公版名家纯人工原文的原冻结概率。拖动阈值或点击表中行，实时重算<strong>同一组连续分数</strong>的二分类计数；模型、标准化、特征完全不动。阈值 <strong>0.50</strong> 是预先冻结的唯一正式口径，其余档次仅作敏感性/代价描述，不能据此选“更好看的阈值”。</p>
+      <div class="rb-sliderbox">
+        <label for="rbThresholdSlider"><span>移动判定阈值　<span class="rb-val" id="rbTSliderValue">0.50</span></span><small id="rbTState">原冻结主口径</small></label>
+        <input type="range" id="rbThresholdSlider" min="0" max="18" step="1" value="10" aria-label="移动V+D判定阈值">
+        <div class="rb-endlabels"><span><b>0.05</b> 更宽松 · 更多判AI</span><span><b>0.50</b> 原冻结主口径</span><span><b>0.95</b> 更保守 · 更多放过</span></div>
+      </div>
+      <div class="rb-thresh-grid">
+        <div class="rb-side">
+          <h4>内部 102 条：模型有没有漏掉 AI？<small>越高不代表越好，要与外部代价一起读</small></h4>
+          <div class="rb-metricrow"><div><span class="big" id="rbTRecall">61.6%</span><span class="unit">内部AI召回</span></div><div class="cap"><b id="rbTRecallCount">61/99检出 · 漏检38</b><br>人工侧正确拒绝 <b id="rbTSpec">2/3</b></div></div>
+          <div class="rb-barline"><span>AI召回率</span><div class="rb-bar"><i id="rbTRecallBar"></i></div><b id="rbTRecallBarText"></b></div>
+          <div class="rb-barline"><span>人工侧特异度</span><div class="rb-bar"><i id="rbTSpecBar"></i></div><b id="rbTSpecBarText"></b></div>
+          <div class="rb-barline"><span>平衡准确率</span><div class="rb-bar"><i id="rbTBalanceBar"></i></div><b id="rbTBalanceBarText"></b></div>
+          <p class="subnote">AI精确率 <b id="rbTPrecision">98.4%</b> · F1 <b id="rbTF1">0.758</b> · 平衡准确率 <b id="rbTBalance">64.1%</b> · 漏检 <b id="rbTFN">38篇</b>。人工侧只有3篇，特异度是粗阶梯，不能把0.60处75.8%的平衡准确率读成稳定优越。</p>
+        </div>
+        <div class="rb-side alert rose">
+          <h4>外部 30 篇名家纯人工：还有多少人被误判？<small>只有人工类，不可算外部召回/AUC</small></h4>
+          <div class="rb-metricrow rose"><div><span class="big" id="rbTExtern">23 / 30</span><span class="unit">篇被误报为AI</span></div><div class="cap"><b id="rbTExternRate">76.7%</b><br>外部压力集误报率</div></div>
+          <div class="rb-barline" style="grid-template-columns:125px minmax(0,1fr) 66px"><span>本压力集误报率</span><div class="rb-bar"><i id="rbTExternBar"></i></div><b id="rbTExternBarText"></b></div>
+          <p class="subnote"><b id="rbTExternClear">7/30未被误报</b>。即使收紧到0.90仍误报14/30（46.7%）；到0.95仍有12/30。高误报不是0.50附近几篇擦边造成的，而是V驱动的高分尾部。</p>
+        </div>
+      </div>
+      <p class="callout red rb-narrative" id="rbTNarrative" aria-live="polite"></p>
+      <div class="tablewrap rb-table"><table class="data"><thead><tr><th>阈值</th><th>内部AI检出</th><th>AI召回率</th><th>AI漏检</th><th>人工侧特异度</th><th>平衡准确率</th><th>外部名家被误报</th></tr></thead><tbody id="rbTBody"></tbody></table></div>
+      <p class="footnote">读法：0.50是唯一主结果。降低阈值到0.30，内部AI召回85.9%，但人工侧特异度仅33.3%、外部30/30全部误报；升到0.90误报少9篇但AI漏检多25篇。阈值是在误报与漏检之间取舍，不是修复分布外失效；外部集同时用于观察阈值结果，故所有其他阈值只属描述性敏感分析。</p>
+    </article>
+
+    <article class="panel rb-panel">
+      <h3>② 简单基线：V 的贡献不是“总字数更多、句数更多”</h3>
+      <p class="subnote">在完全相同的102条标签、同一折内标准化+L2逻辑回归（C=1.0、solver=lbfgs、class_weight=balanced、max_iter=2000）和同一阈值0.50下，只把输入特征换成更易解释的表面量：总汉字数 <b>L</b>、句数 <b>N</b>、平均句长 <b>M=L/N</b>；再比较仅D、仅V、原V+D，以及额外追加L的增量对照。外部仍用102条上的全量重拟合模型给同一30篇名家原文评分，模型方向固定、不翻转系数符号。</p>
+      <div class="rb-baseline-box">
+        <h4>同一坐标系点选8个模型：左蓝色条=内部留一 AUC（随机0.5）；右粉色条=外部名家误报率</h4><p class="subnote">点击任一行查看四指标、标准化系数与口径。外部误报率低必须与内部召回/AUC一起看，不能靠漏掉AI换低误报。</p>
+        <div id="rbBaselineRows" role="list" aria-label="简单基线与增量对照"></div>
+      </div>
+      <div class="rb-baseline-detail" id="rbBaseDetail" aria-live="polite"></div>
+      <p class="footnote">AUC&lt;0.5表示该特征的固定学习方向在内部样本排序上弱于随机，不是“反向使用就更好”，更不能翻转符号凑结果。仅总字数L与仅句数N外部均30/30误报，内部召回仅10.1%、11.1%；平均句长M外部误报8/30，内部AUC也只0.519。仅D内部召回42.4%、漏57/99，外部4/30（E24、E25、E26、E29）不是安全替代；仅V外部误报25/30。V+L和V+D+L的L系数接近0、汇总几乎无增量，但V本身仍是表层句法统计量，不是语义或稳定作者指纹。</p>
+    </article>
+
+    <article class="panel rb-panel">
+      <h3>③ 标点剂量—反应：不必全改，风险随替换比例逐步上升</h3>
+      <p class="subnote">固定原冻结 V+D、固定阈值0.50，只对30篇公版名家原文的<strong>145个全角分号（24篇有分号，6篇无）</strong>做随机剂量处理。k取0到145的21个等距整数；每个k重复 <strong>R=2,000</strong>次：每次把145个分号位置随机洗牌，把其中前k个依次改为全角逗号，重算句数、V、D后送入原模型（同一次重复内嵌套）。随机种子 <strong>2026121905</strong>；阴影/区间只表示“抽到哪些分号”的模拟不确定性，不是样本总体置信区间。</p>
+      <div class="rb-sliderbox rb-dosebox">
+        <label for="rbDoseSlider"><span>拖动随机剂量 k　<span class="rb-val" id="rbDSliderValue">72 / 145</span><small>示例中点 k=72（约一半）</small></span><small>模型、V+D、阈值0.50均不变</small></label>
+        <input type="range" id="rbDoseSlider" min="0" max="20" step="1" value="10" aria-label="随机替换分号剂量">
+        <div class="rb-endlabels"><span><b>k=0</b> 原始名家原文</span><span><b>k≈72</b> 随机一半 → 逗号</span><span><b>k=145</b> 全量替换（确定性为28/30）</span></div>
+      </div>
+      <div class="rb-dose-kpis">
+        <div class="rb-dose-kpi"><span class="n" id="rbDK">72 <small>/145 处分号</small></span><span class="l" id="rbDShare"></span></div>
+        <div class="rb-dose-kpi rose"><span class="n" id="rbDMean">26.69 <small>/30</small></span><span class="l" id="rbDBand"></span></div>
+        <div class="rb-dose-kpi"><span class="n" id="rbDV">256.37</span><span class="l" id="rbDVInterval"></span></div>
+        <div class="rb-dose-kpi gold"><span class="n" id="rbDP">0.9356</span><span class="l" id="rbDPS"></span></div>
+      </div>
+      <div class="rb-dose-charts">
+        <div class="rb-chart"><div class="ct">A · 随机剂量 → 平均误报篇数（/30）</div><div class="cs">粉带=2,000次随机嵌套重抽的2.5%—97.5%分位，非总体置信区间</div><div id="rbDChartFlags"></div></div>
+        <div class="rb-chart"><div class="ct">B · 同一剂量 → 中位 V（句长方差）</div><div class="cs">青带=中位V的2.5%—97.5%随机分位；虚线标当前所拖档位</div><div id="rbDChartV"></div></div>
+      </div>
+      <p class="callout red rb-narrative rb-dose-narrative" id="rbDNarrative" aria-live="polite"></p>
+      <p class="footnote">21个剂量档中，平均误报篇数与中位V均值随k<strong>严格上升</strong>：k=0为23.00篇；k=7（4.8%）均值23.44；k=36（24.8%）25.11；k=72（49.7%）26.69，95%模拟区间25—28，已整体高于原始23；k=145为28.00/30（93.3%），中位V均值由203.19升至311.94、中位AI概率均值由0.8646升至0.9764。所有剂量文本都是同一批30篇原文的机械派生、彼此高度相关，不是新增独立样本或自然编辑；不能据此提规避建议，正式应用应固定标点版本并把它纳入回归测试。</p>
+    </article>
+
+    <div class="grid g3 rb-insights">
+      <article class="insight" style="--c:#ff708f"><div class="idx">AUDIT 01 · 阈值不是修复</div><h3>更保守会少认AI，但误报与漏检同时在场</h3><p>0.50→0.90：外部误报23/30→<b>14/30（46.7%）</b>，但内部AI召回61.6%→<b>36.4%</b>、漏检38→63。继续到0.95外部仍有12/30误报、内部召回仅27.3%。阈值只是工作点取舍；不能把更低的误报误称为更准的模型，也不能据此改冻结的0.50。</p></article>
+      <article class="insight" style="--c:#39d9c8"><div class="idx">AUDIT 02 · V不是长度的别名</div><h3>原始长度解释不了判别，但V也只是表层句长离散度</h3><p>总字数L、句数N的内部AUC仅<b>0.384、0.256</b>，均低于随机；平均句长M 0.519。仅V的AUC<b>0.791</b>最高，但外部误报25/30；加入L无实质增量。V捕捉句长参差而非“字数越多越像AI”，仍不等于理解内容或稳定作者身份。</p></article>
+      <article class="insight" style="--c:#ffbd68"><div class="idx">AUDIT 03 · 稳健性有剂量曲线</div><h3>不是只有全量替换的极端，风险随分号退出句界递增</h3><p>只随机替换k=72/145个分号，平均误报已达<b>26.69/30</b>，模拟95%区间25—28，高于原始23篇；全量28/30。这与“全改成逗号93.3%”的方向一致，但说明分数对分句规则<b>连续敏感</b>。随机区间只量化抽取不确定性，不消除派生设计、选文偏差或版本差异，也不构成新的独立验证。</p></article>
+    </div>
+    <div class="callout red rb-bottom-note"><strong>一句话结论：</strong>抬高阈值不能同时做到少误报、少漏检；原始字数/句数不能解释V的判别贡献；仅改变一部分分号就足以让冻结模型的风险系统性上移。对这套冻结 V+D 最诚实的定位是<b>失败案例与测量口径审计</b>，不是鉴伪器：正式使用须固定可复算的文本/标点版本，在独立目标人群上预注册阈值与代价约束，同时报告误报、漏报、区间及特征依赖。<span class="rb-links">　<a href="../10_扩展实验/05_决策代价与稳健性审计/专题报告_决策代价与稳健性审计.pdf" target="_blank">打开5页决策稳健性专题报告 ↗</a>　·　<a href="../01_实验报告/卢昱萱_2024405943_大模型评测实验报告_正文.pdf#page=29" target="_blank">主报告4.10节（第29页起）↗</a>　·　<a href="../10_扩展实验/05_决策代价与稳健性审计/结果/稳健性审计_汇总.json" target="_blank">汇总JSON ↗</a>　·　<a href="../02_结果与核对/24级3班-个人-卢昱萱-大模型评测结果总表.xlsx" target="_blank">结果总表（22表）↗</a></span></div>
+  </section>
+  <div class="footer"><div><strong>AI Arena · 大模型生成与检测评测工作台</strong>　｜　数据来自真实实验明细与冻结金标；描述性对照不等同通用模型排名。</div><div><a href="../01_实验报告/卢昱萱_2024405943_大模型评测实验报告_正文.pdf">40页正文 PDF</a><a href="../04_模型与复算/复算与字段说明.md">字段与复算</a><a href="../00_材料导航.html">材料导航</a></div></div>
 </main>
 <div class="tip" id="tip" role="tooltip"></div>
 <script src="data.js"></script>
@@ -271,5 +355,7 @@
 <script src="external.js"></script>
 <script src="diagnostics_data.js"></script>
 <script src="diagnostics.js"></script>
+<script src="robustness_data.js"></script>
+<script src="robustness.js"></script>
 </body>
 </html>

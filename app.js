@@ -50,7 +50,7 @@ const GCOLOR = { "按要点写作G": "#4ea3df", "轻度润色P": "#ffb24a", "AI�
   function tiptext(title, rows) { return "<b>" + esc(title) + "</b><br>" + rows.map(r => esc(r)).join("<br>"); }
 
   // ---------- navigation ----------
-  const VIEWS = ["overview", "quality", "relation", "rewrite", "classifier", "arith", "external", "diagnostics"];
+  const VIEWS = ["overview", "quality", "relation", "rewrite", "classifier", "arith", "external", "diagnostics", "robustness"];
   function showView(name, updateHash) {
     if (!VIEWS.includes(name)) name = "overview";
     $$(".tabbtn").forEach(b => { const on = b.dataset.view === name; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
