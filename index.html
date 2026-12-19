@@ -10,16 +10,17 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="arith.css">
   <link rel="stylesheet" href="theme-dark.css">
+  <link rel="stylesheet" href="external.css">
 </head>
 <body>
 <header class="top">
   <div class="hero">
     <div class="kicker">软件测试课程 · 大模型生成与检测评测 · 真实实验结果审阅</div>
     <h1>AI Arena<br>大模型生成与检测评测工作台</h1>
-    <p class="sub">五平台 · 五类写作任务 · 多轮改写 · 探索性来源判别 · 真实算术复算</p>
+    <p class="sub">五平台 · 五类写作任务 · 多轮改写 · 探索性来源判别 · 真实算术复算 · 公版名家外部误报压力</p>
     <div class="meta"><span><b>作者</b>　卢昱萱</span><span><b>学号</b>　2024405943</span><span><b>班级</b>　24级3班</span><span><b>数据快照</b>　2026-12-19</span><span><b>离线可用</b>　无需联网</span></div>
     <div class="hero-actions">
-      <a class="pill-link gold" href="downloads/report.pdf" target="_blank">打开 23 页正文 PDF ↗</a>
+      <a class="pill-link gold" href="downloads/report.pdf" target="_blank">打开 29 页正文 PDF ↗</a>
       <a class="pill-link" href="downloads/evaluation-results.xlsx">打开结果总表 XLSX ↗</a>
       <a class="pill-link" href="https://github.com/Lyx-maker6/ai-arena-eval-workbench#readme">返回材料导航 ↗</a>
     </div>
@@ -34,12 +35,13 @@
     <button class="tabbtn" data-view="rewrite" role="tab" aria-selected="false">改写：多轮与指令</button>
     <button class="tabbtn" data-view="classifier" role="tab" aria-selected="false">来源判别：读懂总体指标</button>
     <button class="tabbtn" data-view="arith" role="tab" aria-selected="false">算术复算：规则执行审计</button>
+    <button class="tabbtn" data-view="external" role="tab" aria-selected="false">外部误报压力：名家纯人工</button>
   </div>
 </nav>
 <main>
   <!-- ============================== OVERVIEW ============================== -->
   <section class="view active" id="view-overview" role="tabpanel">
-    <div class="section-intro"><div><div class="eyebrow">AT A GLANCE</div><h2>先看结论，再动手筛数据</h2><p class="lede">这个平台把报告里的数字变成可切换、可悬停的图表。五个平台使用统一配色：<span id="overviewLegend" class="legend-inline"></span></p></div><span class="badge">9 张报告插图 · 11 张工作表 · 23 页报告</span></div>
+    <div class="section-intro"><div><div class="eyebrow">AT A GLANCE</div><h2>先看结论，再动手筛数据</h2><p class="lede">这个平台把报告里的数字变成可切换、可悬停的图表。五个平台使用统一配色：<span id="overviewLegend" class="legend-inline"></span></p></div><span class="badge">11 张报告插图 · 13 张工作表 · 29 页报告</span></div>
     <div class="grid g4">
       <div class="stat" style="--c:#39d9c8"><div class="num">111<small>篇主分析有效正文</small></div><div class="label">五平台真实实验底稿</div><div class="desc">另有手写原稿 H 1 篇作参照，合计 112 篇；归档含旧入口共 113 篇。</div></div>
       <div class="stat" style="--c:#67b7ff"><div class="num">5 × 5 × 2</div><div class="label">五平台 × 五类写作 × 两轮</div><div class="desc">50 篇首稿评测底座，测量 V、D、S、H0 与 Q。</div></div>
@@ -48,21 +50,24 @@
     </div>
     <div class="callout teal"><strong>新增真实实验 · Python统计 × 大模型算术：</strong>五平台各3次独立新会话、同一冻结提示、每次核算A/B/C三篇的7个字段。15份有效回传的 <strong>215/315 = 68.25%</strong> 字段与金标一致，但只有 <strong>20/45</strong> 文段七字段全对。<a href="#arith" onclick="document.querySelector('[data-view=arith]').click();return false;" style="font-weight:800;color:#165d68">打开算术复算审计 →</a></div>
     <div class="callout teal"><strong>已完成真实扩展 · 同题重复生成稳定性：</strong>五平台 × 成长议论文/人工智能科普 × <strong>每格四轮回传</strong>，主分析 <strong>40 份</strong>。成长底稿V的CV为0.086—0.217；科普底稿DeepSeek仅0.047，千问、豆包达0.985、0.972。四轮并未形成固定文风常数；豆包2篇超字数、Kimi R4换号等边界与逐轮原值一并保留。<a href="#rewrite" onclick="document.querySelector('[data-view=rewrite]').click();return false;" style="font-weight:800;color:#165d68">查看四轮轨迹 →</a></div>
+    <div class="callout red"><strong>新增真实扩展 · 公版名家外部误报压力：</strong>把冻结的 V+D 模型原样用于 <strong>30篇 / 16位</strong>中国近现代公版名家纯人工文本（384—3590汉字）：<strong>23篇被误判为AI，误报率76.67%</strong>（Wilson 95% CI 59.07%—88.21%），仅7篇未被误报。12位作者送检作品全部被标为AI；分数几乎随V同向上升（Spearman ρ=0.997）。这是对特定压力集的外部探索，不是无偏误报率，更不能作为作者使用AI的证据。<a href="#external" onclick="document.querySelector('[data-view=external]').click();return false;" style="font-weight:800;color:#ffd3da!important">查看外部压力审计 →</a></div>
     <div class="grid g2 pad">
       <article class="panel"><h3>均衡 H0：五文体等权的平台均值</h3><p class="subnote">0—100 的相对指数，只在对应文体内有意义；这里是五文体均值，不是“像人概率”。</p><div id="ovH0" class="rankrows"></div><p class="footnote">加权敏感性：把话术权重调高，智谱可反超千问；把句法权重调高，豆包可超过 Kimi。分组方向较稳，相邻名次不稳健。</p></article>
       <article class="panel"><h3>任务质量 Q：五文体等权的平台均值</h3><p class="subnote">满分 100，仅 62 份量表评分；越低不一定“更 AI”，越高也不代表文风更自然。</p><div id="ovQ" class="rankrows"></div><div class="callout teal"><strong>两种证据：</strong>25 个“文体×平台”均值单元上，H0 与 Q 的 Pearson r = −0.077、Spearman ρ = −0.048。</div></article>
     </div>
-    <div class="grid g3 pad">
-      <div class="insight" style="--c:#2f6fa8"><div class="idx">FINDING 01</div><h3>文风看“怎么写”，质量看“写成什么”</h3><p>H0 由句长方差 V、模板密度 D、信息等级波动 S 合成；Q 按每类文体的内容、逻辑与任务要求单独评分。<strong>高 H0 可以配低 Q，低 D 也可以是高质量文本。</strong></p></div>
-      <div class="insight" style="--c:#d78a26"><div class="idx">FINDING 02</div><h3>同一提示多轮生成，会形成分布</h3><p>同平台、同底稿、同提示独立四轮，V 与 D 仍会明显变化；有的升高、有的下降，单轮离群还能抬高一格CV。<strong>单轮结果不等于模型固定文风，更不能只取最像人的一轮。</strong></p></div>
-      <div class="insight" style="--c:#c75264"><div class="idx">FINDING 03</div><h3>V、D 有有限内部信号，但不是鉴伪器</h3><p>102 篇文本逐篇判来源：99 篇 AI 文本中检出 61 篇；人工侧仅 3 篇，正确识别 2 篇。总体判对率 61.76%，但<strong>一律猜 AI 反而有 97.06%</strong>。</p></div>
+    <div class="grid g4 pad">
+      <div class="insight" style="--c:#2f6fa8"><div class="idx">FINDING 01</div><h3>文风看“怎么写”，质量看“内容”</h3><p>H0 由句长方差 V、模板密度 D、信息等级波动 S 合成；Q 按每类文体的内容、逻辑与任务要求单独评分。<strong>高 H0 可以配低 Q，低 D 也可以是高质量文本。</strong></p></div>
+      <div class="insight" style="--c:#d78a26"><div class="idx">FINDING 02</div><h3>多轮同题生成，会形成分布</h3><p>同平台、同底稿、同提示独立四轮，V 与 D 仍会明显变化；有的升高、有的下降，单轮离群还能抬高一格CV。<strong>单轮结果不等于模型固定文风，更不能只取最像人的一轮。</strong></p></div>
+      <div class="insight" style="--c:#c75264"><div class="idx">FINDING 03</div><h3>有内部信号，但不是鉴伪器</h3><p>102 篇文本逐篇判来源：99 篇 AI 文本中检出 61 篇；人工侧仅 3 篇，正确识别 2 篇。总体判对率 61.76%，但<strong>一律猜 AI 反而有 97.06%</strong>。</p></div>
+      <div class="insight" style="--c:#e05d73"><div class="idx">FINDING 04</div><h3>外推到名家，大量真人被误判</h3><p>同一个冻结 V+D 模型对30篇公版名家纯人工散文<strong>误报23篇（76.67%）</strong>；被误报者 V 全部≥125.88，未被误报者全部≤99.24。窄V边界与篇幅/年代差异导致系统性高分，<strong>不能把“AI分数”当作作者身份证据</strong>。</p></div>
     </div>
-    <div class="panel pad"><h3>从这里开始探索</h3><p class="subnote">点击卡片进入对应视图；所有视图都离线运行，悬停数据点或柱形可看样本口径与精确值。</p><div class="linkgrid">
+    <div class="panel pad"><h3>从这里开始探索</h3><p class="subnote">点击卡片进入对应视图；所有视图都离线运行，悬停数据点或柱形可看样本口径与精确值。</p><div class="linkgrid six">
       <button class="jump" data-jump="quality"><span class="n">01 / EXPLORE</span><b>切换指标与文体</b><small>看五平台 H0、Q、V、D、S；点击热力表单元格可锁定文体与平台。</small></button>
       <button class="jump" data-jump="relation"><span class="n">02 / COMPARE</span><b>比较 H0 与 Q</b><small>25 个均值点的散点图；按平台高亮，查看为什么相关接近 0。</small></button>
       <button class="jump" data-jump="rewrite"><span class="n">03 / TRACE</span><b>追踪四轮改写</b><small>切换底稿和 V/D 指标，看每平台四轮回传轨迹、离群轮次及写作/润色对照。</small></button>
       <button class="jump" data-jump="classifier"><span class="n">04 / UNDERSTAND</span><b>读懂总体指标</b><small>拖动阈值，实时看混淆矩阵与七项指标怎么变；先看“不是一一配对”。</small></button>
       <button class="jump" data-jump="arith"><span class="n">05 / AUDIT</span><b>审计规则执行</b><small>15份真实回传逐条对照金标；格式合规、事实正确、内部算术自洽分开看。</small></button>
+      <button class="jump" data-jump="external"><span class="n">06 / STRESS</span><b>外部误报压力测试</b><small>30篇公版名家纯人工散文逐篇查看 V、D、冻结 AI 概率；移动阈值观察误报尾部与作者/篇幅分层。</small></button>
     </div></div>
   </section>
 
@@ -166,7 +171,47 @@
     </div>
     <div class="callout"><strong>边界：</strong>①仅三篇真实AI首稿（A为成长议论文、B为科普、C为荷塘散文），不是人工写作，也不是标准数学题库；②每平台同提示独立新会话仅3次，网页模型标签和默认模式可能更新，Kimi R1有一次传输重发，均记录在元数据；③预实验只说明“在本任务上是否按规则做对”的有限工程信号，不构成模型总体智力、同源能力或跨任务可靠性结论。正式推广需扩大底稿/题型、冻结版本并预注册。④原始回传不改错字、不替换答案；分数是事后按预先冻结金标计算。</div>
   </section>
-  <div class="footer"><div><strong>AI Arena · 大模型生成与检测评测工作台</strong>　｜　数据来自真实实验明细与冻结金标；描述性对照不等同通用模型排名。</div><div><a href="downloads/report.pdf">正文 PDF</a><a href="downloads/metrics-and-methods.md">字段与复算</a><a href="https://github.com/Lyx-maker6/ai-arena-eval-workbench#readme">材料导航</a></div></div>
+  <!-- ============================== EXTERNAL FALSE-POSITIVE STRESS ============================== -->
+  <section class="view" id="view-external" role="tabpanel">
+    <div class="section-intro"><div><div class="eyebrow">PUBLIC-DOMAIN AUTHORS · EXTERNAL STRESS TEST</div><h2>当冻结的 V+D 模型遇到名家原作</h2><p class="lede">不再训练、不改特征、不挑阈值：把只用102篇课程文本拟合的逻辑回归，原样用于30篇已进入公领域的中国近现代名家纯人工散文。我们想检验的是<strong>内部看起来有效的统计规则，遇到更长、更自由的人类写作会不会大量误报</strong>。这里没有让任何模型生成或改写这些原文。</p></div><span class="badge red">探索性外部压力集 · 30篇纯人工 · 固定阈值0.50 · 只报误报，不算外部准确率或AUC</span></div>
+
+    <div class="grid g4 ext-kpis">
+      <div class="stat ext-kpi" style="--c:#67b7ff"><div class="num">30<small>篇 / 16位作者</small></div><div class="label">公版名家纯人工原作</div><div class="desc">30篇均为中国近现代名家原创散文、随笔或演讲辞；正文384—3590汉字，中位1065、均值1126.7；文献版本、修订号与来源URL可追溯。</div></div>
+      <div class="stat ext-kpi alert" style="--c:#ff708f"><div class="num">23<small>/30 篇</small></div><div class="label">被冻结模型判为“AI” → 误报</div><div class="desc">误报率 <strong>76.67%</strong>，Wilson 95% CI <strong>59.07%—88.21%</strong>；仅7篇未被误报。区间只描述这30篇抽样不确定性，不抵消目的性选样偏差。</div></div>
+      <div class="stat ext-kpi" style="--c:#ffbd68"><div class="num">0.997</div><div class="label">AI 概率与句长方差 V 的 Spearman 秩相关</div><div class="desc">与模板密度 D 仅0.510。模型把“低V／短句较匀”学成人工代理；名家长句一多就系统性偏AI。</div></div>
+      <div class="stat ext-kpi" style="--c:#38d8c5"><div class="num">0.50</div><div class="label">评分前冻结的阈值</div><div class="desc">标准化均值/尺度、系数、截距全部来自102篇训练集；外部30篇不参与拟合、标准化或阈值选择。下方滑块只是描述性敏感分析。</div></div>
+    </div>
+
+    <div class="ext-method">
+      <article class="panel"><h3>模型到底冻结了什么？</h3><p class="subnote">训练集仍是内部判别那102条：99篇AI文本 + 3篇人工侧（1篇手写原稿、2篇作者改写）。V、D进入同一套StandardScaler + 类别平衡逻辑回归（C=1.0, class_weight=balanced, max_iter=2000）；只拟合一次，30篇名家全部作为外部对象。</p><div class="ext-formula"><code>zV = (V − 172.8047) / 135.3328</code><code>zD = (D − 0.2105) / 0.2006</code><code>logit(p) = 1.435862 + 2.368633·zV + 0.236724·zD</code><code>p ≥ 0.50 → 判为 AI；p &lt; 0.50 → 未被误报</code></div><div class="callout teal" style="margin-bottom:0"><strong>口径：</strong>V = 按句号、问号、感叹号、分号切分后，各句汉字数的样本方差（分母 n−1）；D = 冻结22词表的非重叠命中总次数 ÷ 句数。外部正文经可追溯的繁转简、去编辑性尾注和模板，保留作者原文标点与主要内容。</div></article>
+      <aside class="panel"><h3>三个必须同时记住的数字</h3><div class="ext-model-list"><div><span>外部AI概率范围</span><b>0.3233 — 1.0000</b></div><div><span>中位数 / 均值</span><b>0.8646 / 0.7911</b></div><div><span>下四分位 Q1 / 上四分位 Q3</span><b>0.6193 / 0.9929</b></div><div><span>被误报的23篇：分数 ≥ 0.80 / ≥ 0.90</span><b>20篇 / 14篇</b></div><div><span>送检作品全部被误报的作者</span><b>12 / 16 位</b></div></div><p class="footnote" style="margin-bottom:0">未误报的7篇全部分数≤0.4852，且都是较短、V较低的名家短文；两群之间形成明显高分尾部，并非0.50附近少数边界样本的偶发漂移。</p></aside>
+    </div>
+
+    <div class="panel">
+      <div class="chart-top"><div><h3>逐篇外部压力审计：调分数线只改变“从哪里算高分”</h3><p class="subnote">按冻结 AI 概率从高到低排列；每行是一位真实名家的一篇人工原文。<strong style="color:#ff9bae">红色 = 当前阈值下误报</strong>，<strong style="color:#5ce7d9">绿色 = 未被误报</strong>；金色虚线是当前阈值。悬停任一行看 V、D、字数、命中次数和精确概率。</p></div></div>
+      <div class="threshold-box ext-sliderbox"><div class="threshold-top"><b>描述性阈值滑块 <span class="fade">（正式报告固定0.50；提高阈值会降低本集误报，但真实场景也会漏报AI）</span></b><div style="display:flex;align-items:center;gap:12px"><button class="smallbtn" id="extReset" type="button">恢复冻结值 0.50</button><span class="threshold-val" id="extVal">0.50</span></div></div><input id="extThreshold" type="range" min="0.20" max="0.95" step="0.01" value="0.50" aria-label="外部误报压力模型概率阈值（描述性）"><div class="ext-endlabels"><span>0.20 · 更宽松地标为AI</span><span>0.50 · 评分前冻结</span><span>0.95 · 更保守</span></div></div>
+      <div class="metricgrid" id="extMetrics"></div>
+      <p class="callout red" id="extLiveText" style="margin:11px 0 13px" aria-live="polite"></p>
+      <div class="chart-top"><div class="ext-countline"><span><span class="dot red"></span>误报 <b id="extFlagCount">23</b> 篇</span><span><span class="dot green"></span>未被误报 <b id="extClearCount">7</b> 篇</span><span>全部 <b id="extAllCount">30</b> 篇</span></div><div class="rewrite-select" id="extFilter"><button type="button" data-extfilter="all" class="active">全部</button><button type="button" data-extfilter="flag">当前判为AI</button><button type="button" data-extfilter="clear">当前未误报</button></div></div>
+      <div id="extRows" class="ext-rows" aria-live="polite"></div>
+      <p class="footnote">读法：概率表示“在冻结训练分布中更接近AI正类”，不是“作者用了AI”的概率。这里30行都真实属于纯人工原创；被标红只能叫误报。滑块不改变模型、V、D或历史排序，不构成经验证的校准。0.90仍会误报14/30（46.7%），因此高误报不是只由0.50边界造成。</p>
+    </div>
+
+    <div class="grid g2 pad">
+      <article class="panel"><h3>作者层面：哪些人被整体误判？</h3><p class="subnote">16位作者送检1—3篇。12位作者的全部送检篇均误报；胡适2/2、朱自清3/3全部未被误报，鲁迅与许地山各2篇中误报1篇。每位作者样本极少，不能据此给作者本人贴“像AI”标签，也不能把误报当质量或道德证据。</p><div class="ext-author-scroll"><div id="extAuthors"></div></div><p class="footnote">表中的 AI 概率是冻结模型的原始输出。所有作者均为真实人类；误报=把真实人类文本判成AI。</p></article>
+      <article class="panel"><h3>篇幅分层：长文几乎全部落入高分尾部</h3><p class="subnote">分组按规范化正文汉字数；训练AI文本V中位126.03、外部名家203.19。篇幅与年代、文体、标点、主题、版本差异彼此交织，<strong>不能把长度当作单一因果</strong>。</p><div id="extBands" class="ext-band-list"></div><div class="callout"><strong>临界线观察：</strong>23篇被误报者的V全部≥125.88，7篇未被误报者全部≤99.24；阈值上下两群被V形成近乎分离的边界。外部D中位仅0.057，低于训练AI的0.143，但D的标准化权重仅0.237，远不足以把高V造成的高分拉回。</div><p class="footnote">>1200汉字共11篇，11/11全部误报；≤1200共19篇，12/19误报（63.2%）。这是描述性分层，不是独立随机抽样或显著性检验。</p></article>
+    </div>
+
+    <div class="panel pad"><h3>阈值敏感性：只是描述分数排序，不能用来事后挑一个“最好看的阈值”</h3><p class="subnote">下表逐格使用与评分相同的30篇原始AI概率重新计数；模型、标准化和特征完全不变。正式结果仍在评分前冻结的0.50，不因下面的低点而改口径。</p><div class="ext-sens" id="extSens"></div><p class="footnote">读数：0.20/0.30 → 30篇全标AI；0.40 → 28篇；<strong style="color:#ffd091">0.50 → 23篇（76.7%）</strong>；0.60 → 22篇；0.70 → 21篇；0.80 → 20篇；即使0.90仍有14篇（46.7%）误报。若只看 Accuracy/AUC，会忽略这组真实纯人工文本的高假阳性。</p></div>
+
+    <div class="grid g3 ext-mechanism">
+      <article class="insight" style="--c:#ff708f"><div class="idx">MECHANISM 01 · 高分尾部</div><h3>不是阈值附近擦边，是真实名家被排到高分端</h3><p>误报的23篇中，<b>20篇AI概率≥0.80、14篇≥0.90</b>，最高徐志摩《翡冷翠山居闲话》达到约1.000；未误报7篇全部≤0.4852。移高阈值仍有近半被标AI，说明症结在分布外移，不是把0.50改成0.60就能修好。</p></article>
+      <article class="insight" style="--c:#ffbd68"><div class="idx">MECHANISM 02 · 窄V边界</div><h3>训练AI短文的句长分布，被外推成“越长越像AI”</h3><p>训练AI V中位126.03、均值约176.36；3篇人工侧训练文仅33.50、43.98、89.21。模型于是把高V强烈推向AI。外部名家长句交替、分号分隔的长句很常见，V中位203.19，AI概率与V的Spearman高达<b>0.997</b>；D几乎救不回来。</p></article>
+      <article class="insight" style="--c:#a48df5"><div class="idx">BOUNDARY 03 · 别把压力当鉴定</div><h3>它揭示的是模型失效，不是作者身份证据</h3><p>30篇是目的性选取的中国公版名家散文/随笔/演讲辞，并非随机代表所有名家或大学生；样本小、跨度大、年代/文体/篇幅混杂。外部只有纯人工类，<b>只报本压力集单侧误报率</b>，没有外部AI正类就不能算外部准确率、AI召回率、平衡准确率或AUC；更不能说作者使用AI或质量低。</p></article>
+    </div>
+    <div class="callout red ext-bottom-note"><strong>一句话结论：</strong>在内部102篇上有有限区分信号，并不等于能外推到真实人类的丰富写作。冻结V+D模型对中国公版名家纯人工原作的误报是<strong>23/30（76.67%，Wilson95%CI59.07%—88.21%）</strong>；它提示应同时报告误报率、置信区间、特征依赖和分布差异，并在部署前用独立目标人群数据重训、验证、预注册阈值。<span class="ext-links">　<a href="downloads/external-misreport-report.pdf" target="_blank">打开5页外部压力专题报告 ↗</a>　·　<a href="downloads/report.pdf#page=21" target="_blank">主报告4.7节（第21页起）↗</a>　·　<a href="downloads/external-misreport-scores.csv" target="_blank">30篇评分明细CSV ↗</a></div></div>
+  </section>
+  <div class="footer"><div><strong>AI Arena · 大模型生成与检测评测工作台</strong>　｜　数据来自真实实验明细与冻结金标；描述性对照不等同通用模型排名。</div><div><a href="downloads/report.pdf">29页正文 PDF</a><a href="downloads/metrics-and-methods.md">字段与复算</a><a href="https://github.com/Lyx-maker6/ai-arena-eval-workbench#readme">材料导航</a></div></div>
 </main>
 <div class="tip" id="tip" role="tooltip"></div>
 <script src="data.js"></script>
@@ -174,5 +219,7 @@
 <script src="app.js"></script>
 <script src="arith_data.js"></script>
 <script src="arith.js"></script>
+<script src="external_data.js"></script>
+<script src="external.js"></script>
 </body>
 </html>
