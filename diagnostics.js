@@ -114,7 +114,7 @@
     if (activeVar === 0) {
       text = "<strong>原始冻结基线：</strong>同一 V+D 模型对30篇公版名家纯人工原文误报 <strong>23/30（76.67%）</strong>，中位 AI 概率0.8646。下面只更换正文原有的全角标点，汉字、词语、语序、段落与冻结模型完全不变。";
     } else if (activeVar === 1) {
-      text = "<strong>主反事实：</strong>只把 <strong>" + v.changed + " 处分号换成逗号</strong>（涉及" + v.affected + "篇），误报由23/30升至 <strong>28/30（93.33%）</strong>；原23例误报无一解除，新增 <strong>" + v.new + "</strong>。中位句数38→32，中位V 203.19→311.94，中位AI概率0.8646→0.9764。汉字未增删，变化来自分句边界与句长方差。";
+      text = "<strong>主反事实：</strong>只把 <strong>" + v.changed + " 处分号换成逗号</strong>（涉及" + v.affected + "篇），误报由23/30升至 <strong>28/30（93.33%）</strong>；原23例误报无一解除，新误报为 <strong>" + v.new + "</strong>。中位句数38→32，中位V 203.19→311.94，中位AI概率0.8646→0.9764。汉字未增删，变化来自分句边界与句长方差。";
     } else if (activeVar === 2) {
       text = "<strong>等价性检查：</strong>把 <strong>" + v.changed + " 处分号升级为句号</strong>（涉及" + v.affected + "篇）。原始正则把「；」与「。」都当句界，因此30篇的句数、V、D、AI概率与误报标记逐篇<strong>完全一致</strong>，仍为23/30。它支持实现的一致性，也反证主反事实的变化不是随机漂移。";
     } else {
@@ -131,7 +131,7 @@
       const isNew = !b.flag && flag, isCleared = b.flag && !flag;
       if (isNew) nNew += 1; if (isCleared) nCleared += 1;
       const p = Math.max(0, Math.min(100, r.p * 100));
-      const tag = isNew ? "新增误报" : isCleared ? "解除误报" : (flag ? "误报" : "未误报");
+      const tag = isNew ? "新误报" : isCleared ? "解除误报" : (flag ? "误报" : "未误报");
       const tip = "<b>" + esc(r.id + " · " + r.author + "《" + r.title + "》") + "</b><br>" +
         "情形：" + esc(v.name) + "（" + esc(v.rule) + "）<br>" +
         "汉字 " + r.hanzi + "；句数 " + f(r.n, 0) + "；V=" + f(r.V, 2) + "；D=" + f(r.D, 4) + "；22词命中 " + r.hits + " 次<br>" +
@@ -145,9 +145,9 @@
         '<span class="ext-tag ' + (flag ? "flag" : "clear") + '">' + tag + '</span></div>';
     }).join("");
     bindTip($("#diagRows"));
-    $("#diagRowsNote").innerHTML = '<span>对照原始：新增误报 <b>' + nNew + '</b> 篇</span><span>解除原误报 <b>' + nCleared + '</b> 篇</span><span>其余判定不变 <b>' + (30 - nNew - nCleared) + '</b> 篇</span><span>行序沿用原始概率排名，圆点/条形为当前概率；金色虚线为固定阈值0.50。</span>';
+    $("#diagRowsNote").innerHTML = '<span>对照原始：新误报 <b>' + nNew + '</b> 篇</span><span>解除原误报 <b>' + nCleared + '</b> 篇</span><span>其余判定不变 <b>' + (30 - nNew - nCleared) + '</b> 篇</span><span>行序沿用原始概率排名，圆点/条形为当前概率；金色虚线为固定阈值0.50。</span>';
     $("#diagDeltaTags").innerHTML = activeVar === 1
-      ? '新增误报：<span class="diag-pill">E03 胡适</span><span class="diag-pill">E04 朱自清</span><span class="diag-pill">E12 胡适</span><span class="diag-pill">E13 朱自清</span><span class="diag-pill">E17 许地山</span>'
+      ? '新误报：<span class="diag-pill">E03 胡适</span><span class="diag-pill">E04 朱自清</span><span class="diag-pill">E12 胡适</span><span class="diag-pill">E13 朱自清</span><span class="diag-pill">E17 许地山</span>'
       : activeVar === 3
         ? '<span class="diag-pill teal">原23例误报全部解除</span><span class="diag-pill teal">原7例未被误报仍保留</span><span class="diag-pill teal">0/30 · 极端碎片化对照</span>'
         : activeVar === 2 ? '<span class="diag-pill teal">逐篇一致：句数 / V / D / AI概率 / 误报标记均不变</span>' : '';
