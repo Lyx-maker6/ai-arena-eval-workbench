@@ -222,7 +222,8 @@ const GCOLOR = { "按要点写作G": "#4ea3df", "轻度润色P": "#ffb24a", "AI�
     out += '<line x1="' + L + '" y1="' + (T + ih) + '" x2="' + (L + iw) + '" y2="' + (T + ih) + '" class="svg-zero"/><line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (T + ih) + '" class="svg-zero"/><text x="' + (L + iw / 2) + '" y="' + (H - 14) + '" text-anchor="middle" class="svg-axis" style="font-size:13px;font-weight:700;fill:#2a4d5e">句长方差 V（汉字数平方）</text><text x="17" y="' + (T + ih / 2) + '" text-anchor="middle" transform="rotate(-90 17 ' + (T + ih / 2) + ')" class="svg-axis" style="font-size:13px;font-weight:700;fill:#2a4d5e">模板密度 D（命中 / 句）</text>';
     rows.forEach(r => {
       const on = rwGroup === "全部" || rwGroup === r.group, a = on ? (r.group === "手写原稿H" || r.group === "本人改写RH" ? 1 : .88) : .09;
-      const t = tiptext((GLABEL[r.group] || r.group) + " · " + r.source, ["句长方差 V：" + f(r.v, 2), "模板密度 D：" + f(r.d, 3), r.round ? "轮次：第" + r.round + "轮" : "人工参照", "样本：" + r.id]);
+      const orderLabel = r.group === "AI改写RA" ? "轮次：第" + r.round + "轮" : "篇序：第" + r.round + "篇";
+      const t = tiptext((GLABEL[r.group] || r.group) + " · " + r.source, ["句长方差 V：" + f(r.v, 2), "模板密度 D：" + f(r.d, 3), r.round ? orderLabel : "人工参照", "样本：" + r.id]);
       out += '<g tabindex="0" class="svg-dot" data-tip="' + esc(t) + '">' + rwMarker(r.group, sx(r.v), sy(r.d), GCOLOR[r.group] || "#777", a) + "</g>";
     });
     out += "</svg>"; $("#rwChart").innerHTML = out;
