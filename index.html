@@ -17,11 +17,11 @@
     <div class="kicker">软件测试课程 · 大模型生成与检测评测 · 真实实验结果审阅</div>
     <h1>AI Arena<br>大模型生成与检测评测工作台</h1>
     <p class="sub">五平台 · 五类写作任务 · 多轮改写 · 探索性来源判别 · 真实算术复算</p>
-    <div class="meta"><span><b>作者</b>　卢昱萱</span><span><b>学号</b>　2024405943</span><span><b>班级</b>　24级3班</span><span><b>数据快照</b>　2026-12-18</span><span><b>离线可用</b>　无需联网</span></div>
+    <div class="meta"><span><b>作者</b>　卢昱萱</span><span><b>学号</b>　2024405943</span><span><b>班级</b>　24级3班</span><span><b>数据快照</b>　2026-12-19</span><span><b>离线可用</b>　无需联网</span></div>
     <div class="hero-actions">
-      <a class="pill-link gold" href="downloads/report.pdf" target="_blank">打开 21 页正文 PDF ↗</a>
+      <a class="pill-link gold" href="downloads/report.pdf" target="_blank">打开 23 页正文 PDF ↗</a>
       <a class="pill-link" href="downloads/evaluation-results.xlsx">打开结果总表 XLSX ↗</a>
-      <a class="pill-link" href="https://github.com/Lyx-maker6/ai-arena-eval-workbench#readme">GitHub 仓库与说明 ↗</a>
+      <a class="pill-link" href="https://github.com/Lyx-maker6/ai-arena-eval-workbench#readme">返回材料导航 ↗</a>
     </div>
   </div>
 </header>
@@ -39,27 +39,28 @@
 <main>
   <!-- ============================== OVERVIEW ============================== -->
   <section class="view active" id="view-overview" role="tabpanel">
-    <div class="section-intro"><div><div class="eyebrow">AT A GLANCE</div><h2>先看结论，再动手筛数据</h2><p class="lede">这个平台把报告里的数字变成可切换、可悬停的图表。五个平台使用统一配色：<span id="overviewLegend" class="legend-inline"></span></p></div><span class="badge">7 张彩色图 · 8 张工作表 · 21 页报告</span></div>
+    <div class="section-intro"><div><div class="eyebrow">AT A GLANCE</div><h2>先看结论，再动手筛数据</h2><p class="lede">这个平台把报告里的数字变成可切换、可悬停的图表。五个平台使用统一配色：<span id="overviewLegend" class="legend-inline"></span></p></div><span class="badge">9 张报告插图 · 11 张工作表 · 23 页报告</span></div>
     <div class="grid g4">
-      <div class="stat" style="--c:#39d9c8"><div class="num">101<small>篇独立有效正文</small></div><div class="label">五平台真实实验底稿</div><div class="desc">另有手写原稿 H 1 篇作参照，合计 102 篇。</div></div>
+      <div class="stat" style="--c:#39d9c8"><div class="num">111<small>篇主分析有效正文</small></div><div class="label">五平台真实实验底稿</div><div class="desc">另有手写原稿 H 1 篇作参照，合计 112 篇；归档含旧入口共 113 篇。</div></div>
       <div class="stat" style="--c:#67b7ff"><div class="num">5 × 5 × 2</div><div class="label">五平台 × 五类写作 × 两轮</div><div class="desc">50 篇首稿评测底座，测量 V、D、S、H0 与 Q。</div></div>
       <div class="stat" style="--c:#a18dff"><div class="num">62<small>份 Q 评分</small></div><div class="label">任务质量辅助维度</div><div class="desc">50 篇首稿 + 10 篇首轮 RA + 2 篇 RH。</div></div>
       <div class="stat" style="--c:#ffc066"><div class="num">315<small>项现场判定</small></div><div class="label">真实算术规则执行审计</div><div class="desc">15 份独立回传；字段正确率 68.25%，与质量分分开。</div></div>
     </div>
     <div class="callout teal"><strong>新增真实实验 · Python统计 × 大模型算术：</strong>五平台各3次独立新会话、同一冻结提示、每次核算A/B/C三篇的7个字段。15份有效回传的 <strong>215/315 = 68.25%</strong> 字段与金标一致，但只有 <strong>20/45</strong> 文段七字段全对。<a href="#arith" onclick="document.querySelector('[data-view=arith]').click();return false;" style="font-weight:800;color:#165d68">打开算术复算审计 →</a></div>
+    <div class="callout teal"><strong>已完成真实扩展 · 同题重复生成稳定性：</strong>五平台 × 成长议论文/人工智能科普 × <strong>每格四轮回传</strong>，主分析 <strong>40 份</strong>。成长底稿V的CV为0.086—0.217；科普底稿DeepSeek仅0.047，千问、豆包达0.985、0.972。四轮并未形成固定文风常数；豆包2篇超字数、Kimi R4换号等边界与逐轮原值一并保留。<a href="#rewrite" onclick="document.querySelector('[data-view=rewrite]').click();return false;" style="font-weight:800;color:#165d68">查看四轮轨迹 →</a></div>
     <div class="grid g2 pad">
       <article class="panel"><h3>均衡 H0：五文体等权的平台均值</h3><p class="subnote">0—100 的相对指数，只在对应文体内有意义；这里是五文体均值，不是“像人概率”。</p><div id="ovH0" class="rankrows"></div><p class="footnote">加权敏感性：把话术权重调高，智谱可反超千问；把句法权重调高，豆包可超过 Kimi。分组方向较稳，相邻名次不稳健。</p></article>
       <article class="panel"><h3>任务质量 Q：五文体等权的平台均值</h3><p class="subnote">满分 100，仅 62 份量表评分；越低不一定“更 AI”，越高也不代表文风更自然。</p><div id="ovQ" class="rankrows"></div><div class="callout teal"><strong>两种证据：</strong>25 个“文体×平台”均值单元上，H0 与 Q 的 Pearson r = −0.077、Spearman ρ = −0.048。</div></article>
     </div>
     <div class="grid g3 pad">
       <div class="insight" style="--c:#2f6fa8"><div class="idx">FINDING 01</div><h3>文风看“怎么写”，质量看“写成什么”</h3><p>H0 由句长方差 V、模板密度 D、信息等级波动 S 合成；Q 按每类文体的内容、逻辑与任务要求单独评分。<strong>高 H0 可以配低 Q，低 D 也可以是高质量文本。</strong></p></div>
-      <div class="insight" style="--c:#d78a26"><div class="idx">FINDING 02</div><h3>同一提示多轮生成，会形成分布</h3><p>同平台、同底稿、同提示独立三轮，V 与 D 仍会明显变化；有的升高、有的下降。<strong>单轮结果不等于模型固定文风，更不能只取最像人的一轮。</strong></p></div>
+      <div class="insight" style="--c:#d78a26"><div class="idx">FINDING 02</div><h3>同一提示多轮生成，会形成分布</h3><p>同平台、同底稿、同提示独立四轮，V 与 D 仍会明显变化；有的升高、有的下降，单轮离群还能抬高一格CV。<strong>单轮结果不等于模型固定文风，更不能只取最像人的一轮。</strong></p></div>
       <div class="insight" style="--c:#c75264"><div class="idx">FINDING 03</div><h3>V、D 有有限内部信号，但不是鉴伪器</h3><p>102 篇文本逐篇判来源：99 篇 AI 文本中检出 61 篇；人工侧仅 3 篇，正确识别 2 篇。总体判对率 61.76%，但<strong>一律猜 AI 反而有 97.06%</strong>。</p></div>
     </div>
     <div class="panel pad"><h3>从这里开始探索</h3><p class="subnote">点击卡片进入对应视图；所有视图都离线运行，悬停数据点或柱形可看样本口径与精确值。</p><div class="linkgrid">
       <button class="jump" data-jump="quality"><span class="n">01 / EXPLORE</span><b>切换指标与文体</b><small>看五平台 H0、Q、V、D、S；点击热力表单元格可锁定文体与平台。</small></button>
       <button class="jump" data-jump="relation"><span class="n">02 / COMPARE</span><b>比较 H0 与 Q</b><small>25 个均值点的散点图；按平台高亮，查看为什么相关接近 0。</small></button>
-      <button class="jump" data-jump="rewrite"><span class="n">03 / TRACE</span><b>追踪三轮改写</b><small>切换文体和 V/D 指标，看每平台三轮轨迹及写作、润色、改写分布。</small></button>
+      <button class="jump" data-jump="rewrite"><span class="n">03 / TRACE</span><b>追踪四轮改写</b><small>切换底稿和 V/D 指标，看每平台四轮回传轨迹、离群轮次及写作/润色对照。</small></button>
       <button class="jump" data-jump="classifier"><span class="n">04 / UNDERSTAND</span><b>读懂总体指标</b><small>拖动阈值，实时看混淆矩阵与七项指标怎么变；先看“不是一一配对”。</small></button>
       <button class="jump" data-jump="arith"><span class="n">05 / AUDIT</span><b>审计规则执行</b><small>15份真实回传逐条对照金标；格式合规、事实正确、内部算术自洽分开看。</small></button>
     </div></div>
@@ -103,9 +104,9 @@
 
   <!-- ============================== REWRITE ============================== -->
   <section class="view" id="view-rewrite" role="tabpanel">
-    <div class="section-intro"><div><div class="eyebrow">MULTI-ROUND &amp; INSTRUCTIONS</div><h2>改写任务：同一提示，结果也会移动</h2><p class="lede">左图追踪 AI 改写 RA：每平台对同一底稿、同一提示独立生成三轮。切换底稿与指标，观察线条是否平稳；右图把成长底稿下 G、P、RA、RH 与手写 H 放到同一 V–D 平面。</p></div><span class="badge">RA：2 类底稿 × 5 平台 × 3 轮 = 30 篇</span></div>
+    <div class="section-intro"><div><div class="eyebrow">MULTI-ROUND &amp; INSTRUCTIONS</div><h2>改写任务：同一提示，结果也会移动</h2><p class="lede">左图追踪 AI 改写 RA：每平台对同一底稿、同一提示独立生成四轮，共40份主分析回传（DeepSeek取官网R2—R5，其余R1—R4）。切换底稿与指标，观察线条是否平稳；右图把成长底稿下 G、P、RA、RH 与手写 H 放到同一 V–D 平面。</p></div><span class="badge">RA：2 类底稿 × 5 平台 × 4 轮 = 40 份主分析回传</span></div>
     <div class="panel">
-      <div class="chart-top"><div><h3>AI 改写三轮轨迹：句长方差 V / 模板密度 D</h3><p class="subnote">横轴为同平台同提示的独立生成轮次；悬停每个点查看样本编号和精确值。</p></div>
+      <div class="chart-top"><div><h3>AI 改写四轮轨迹：句长方差 V / 模板密度 D</h3><p class="subnote">横轴为同一平台同提示的主分析轮次；悬停每个点查看编号、精确值与长度合规状态。红圈点为超过287字上限但保留的豆包R4。</p></div>
         <div class="controls" style="margin-bottom:0"><div class="field"><label for="raGenre">底稿文体</label><select id="raGenre"></select></div><div class="field"><label>纵轴指标</label><div class="rewrite-select" id="raMetric"><button type="button" data-m="v" class="active">V 句长方差</button><button type="button" data-m="d">D 模板密度</button></div></div></div></div>
       <div class="chartwrap" id="raChart"></div><div id="raLegend" class="legendbox"></div><p id="raNote" class="footnote"></p>
     </div>
@@ -118,9 +119,9 @@
 
   <!-- ============================== CLASSIFIER ============================== -->
   <section class="view" id="view-classifier" role="tabpanel">
-    <div class="section-intro"><div><div class="eyebrow">READ THE CONFUSION MATRIX FIRST</div><h2>V、D 能否区分文本来源？先读懂“总体”</h2><p class="lede">这里的“总体指标”是把 102 篇文本<strong>逐篇判成“AI 文本”或“人工侧”</strong>后汇总的结果，不是把某一个 AI 和某一个手写样本配成一对比较，也不是说 99 篇都来自 99 个独立模型。</p></div><span class="badge red">只作内部探索 · 不是可部署鉴伪准确率</span></div>
+    <div class="section-intro"><div><div class="eyebrow">READ THE CONFUSION MATRIX FIRST</div><h2>V、D 能否区分文本来源？先读懂“总体”</h2><p class="lede">这里的“总体指标”是把 102 篇文本<strong>逐篇判成“AI 文本”或“人工侧”</strong>后汇总的结果，不是把某一个 AI 和某一个手写样本配成一对比较，也不是说 99 篇都来自 99 个独立模型。</p></div><span class="badge red">判别沿用扩展前30份RA · 内部探索 · 非鉴伪准确率</span></div>
     <div class="disc-hero">
-      <div class="truthcard" style="--c:#2f6fa8"><div class="big">99</div><div><h3>真实标签 = AI 文本组</h3><p>50 篇首稿 + 30 篇 AI 改写 RA + 10 篇按要点写作 G + 9 篇轻度润色 P。包含同一底稿的多平台、多轮相关文本。</p></div></div>
+      <div class="truthcard" style="--c:#2f6fa8"><div class="big">99</div><div><h3>真实标签 = AI 文本组</h3><p>50 篇首稿 + 30 篇原判别集 AI 改写 RA + 10 篇按要点写作 G + 9 篇轻度润色 P。包含同一底稿的多平台、多轮相关文本；回代集固定为扩展前102条，不随RA扩到40份重训。</p></div></div>
       <div class="truthcard" style="--c:#d78a26"><div class="big">3</div><div><h3>真实标签 = 人工侧组</h3><p>1 篇独立手写原稿 H + 2 篇作者对 AI 稿的本人改写 RH。两组数量相差 33 倍，并非各占一半。</p></div></div>
     </div>
     <div class="panel">
@@ -165,10 +166,11 @@
     </div>
     <div class="callout"><strong>边界：</strong>①仅三篇真实AI首稿（A为成长议论文、B为科普、C为荷塘散文），不是人工写作，也不是标准数学题库；②每平台同提示独立新会话仅3次，网页模型标签和默认模式可能更新，Kimi R1有一次传输重发，均记录在元数据；③预实验只说明“在本任务上是否按规则做对”的有限工程信号，不构成模型总体智力、同源能力或跨任务可靠性结论。正式推广需扩大底稿/题型、冻结版本并预注册。④原始回传不改错字、不替换答案；分数是事后按预先冻结金标计算。</div>
   </section>
-  <div class="footer"><div><strong>AI Arena · 大模型生成与检测评测工作台</strong>　｜　数据来自真实实验明细与冻结金标；描述性对照不等同通用模型排名。</div><div><a href="downloads/report.pdf">正文 PDF</a><a href="downloads/metrics-and-methods.md">字段与复算</a><a href="https://github.com/Lyx-maker6/ai-arena-eval-workbench#readme">GitHub 仓库</a></div></div>
+  <div class="footer"><div><strong>AI Arena · 大模型生成与检测评测工作台</strong>　｜　数据来自真实实验明细与冻结金标；描述性对照不等同通用模型排名。</div><div><a href="downloads/report.pdf">正文 PDF</a><a href="downloads/metrics-and-methods.md">字段与复算</a><a href="https://github.com/Lyx-maker6/ai-arena-eval-workbench#readme">材料导航</a></div></div>
 </main>
 <div class="tip" id="tip" role="tooltip"></div>
 <script src="data.js"></script>
+<script src="stability_data.js"></script>
 <script src="app.js"></script>
 <script src="arith_data.js"></script>
 <script src="arith.js"></script>

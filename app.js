@@ -171,25 +171,26 @@ const GCOLOR = { "按要点写作G": "#4ea3df", "轻度润色P": "#ffb24a", "AI�
     return { lo, hi, arr: out };
   }
   function renderRA() {
-    const rows = D.controls.filter(r => r.group === "AI改写RA" && r.genre === raGenre && Number.isFinite(r[raMetric]));
-    const valsAll = rows.map(r => r[raMetric]);
+    const rows = STAB_DATA.detail.filter(r => r.primary_include && r.genre === (raGenre === "成长议论文" ? "R" : "P") && Number.isFinite(raMetric === "v" ? r.V : r.D22));
+    const valOf = r => raMetric === "v" ? r.V : r.D22;
+    const valsAll = rows.map(valOf);
     const domain = ticksNice(Math.min(...valsAll), Math.max(...valsAll), raMetric === "v" ? 6 : 5);
     const W = 880, H = 430, L = 77, R = 33, T = 23, B = 60, iw = W - L - R, ih = H - T - B;
-    const sx = r => L + (((r - 1) / 2) * .835 + .0825) * iw, sy = v => T + ih - (v - domain.lo) / (domain.hi - domain.lo) * ih;
+    const sx = r => L + (((r - 1) / 3) * .835 + .0825) * iw, sy = v => T + ih - (v - domain.lo) / (domain.hi - domain.lo) * ih;
     const decimals = raMetric === "v" ? 2 : 3;
-    let out = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="AI改写三轮轨迹">';
+    let out = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="AI改写四轮轨迹">';
     domain.arr.forEach(v => { out += '<line x1="' + L + '" y1="' + sy(v) + '" x2="' + (L + iw) + '" y2="' + sy(v) + '" class="svg-grid"/><text x="' + (L - 12) + '" y="' + (sy(v) + 4) + '" text-anchor="end" class="svg-axis">' + (raMetric === "d" ? f(v, 2) : f(v, 0)) + "</text>"; });
-    [1, 2, 3].forEach(r => { out += '<line x1="' + sx(r) + '" y1="' + T + '" x2="' + sx(r) + '" y2="' + (T + ih) + '" stroke="#e4ebe8" stroke-width="1"/><text x="' + sx(r) + '" y="' + (T + ih + 26) + '" text-anchor="middle" class="svg-axis" style="font-size:13px;font-weight:700;fill:#2a4d5e">第 ' + r + " 轮</text>"; });
+    [1, 2, 3, 4].forEach(r => { out += '<line x1="' + sx(r) + '" y1="' + T + '" x2="' + sx(r) + '" y2="' + (T + ih) + '" stroke="#e4ebe8" stroke-width="1"/><text x="' + sx(r) + '" y="' + (T + ih + 26) + '" text-anchor="middle" class="svg-axis" style="font-size:13px;font-weight:700;fill:#2a4d5e">第 ' + r + " 轮</text>"; });
     out += '<line x1="' + L + '" y1="' + (T + ih) + '" x2="' + (L + iw) + '" y2="' + (T + ih) + '" class="svg-zero"/><text x="' + (L + iw / 2) + '" y="' + (H - 11) + '" text-anchor="middle" class="svg-axis" style="font-size:13px;font-weight:700;fill:#2a4d5e">' + (raMetric === "v" ? "句长方差 V（汉字数²）" : "模板密度 D（次/句）") + "</text>";
     P.forEach(p => {
-      const pts = rows.filter(r => r.source === p).sort((a, b) => a.round - b.round);
+ const pts = rows.filter(r => (r.platform === "智谱清言" ? "智谱" : r.platform) === p).sort((a, b) => a.primary_round - b.primary_round);
       if (!pts.length) return;
-      out += '<path d="' + pts.map((r, i) => (i ? "L" : "M") + sx(r.round).toFixed(1) + "," + sy(r[raMetric]).toFixed(1)).join(" ") + '" fill="none" stroke="' + COLORS[p] + '" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" opacity=".92"/>';
-      pts.forEach(r => { const th = tiptext(p + " · 第" + r.round + "轮", ["底稿：" + r.genre, (raMetric === "v" ? "V：" : "D：") + f(r[raMetric], decimals), "样本编号：" + r.id]); out += '<circle tabindex="0" class="svg-dot" cx="' + sx(r.round) + '" cy="' + sy(r[raMetric]) + '" r="5.8" fill="' + COLORS[p] + '" stroke="#fff" stroke-width="1.7" data-tip="' + esc(th) + '"/>'; });
+      out += '<path d="' + pts.map((r, i) => (i ? "L" : "M") + sx(r.primary_round).toFixed(1) + "," + sy(valOf(r)).toFixed(1)).join(" ") + '" fill="none" stroke="' + COLORS[p] + '" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" opacity=".92"/>';
+      pts.forEach(r => { const th = tiptext(p + " · 主分析第" + r.primary_round + "轮", ["底稿：" + r.genre_label, (raMetric === "v" ? "V：" : "D：") + f(valOf(r), decimals), "样本编号：" + r.id + (p === "DeepSeek" ? "（官网原始R" + r.round + "）" : ""), r.length_213_287 ? "汉字数：" + r.hanzi_total : "⚠ 超字数上限：" + r.hanzi_total + "字"]); out += '<circle tabindex="0" class="svg-dot" cx="' + sx(r.primary_round) + '" cy="' + sy(valOf(r)) + '" r="' + (r.length_213_287 ? 5.8 : 7.0) + '" fill="' + COLORS[p] + '" stroke="' + (r.length_213_287 ? "#fff" : "#d94b4b") + '" stroke-width="' + (r.length_213_287 ? 1.7 : 2.4) + '" data-tip="' + esc(th) + '"/>'; });
     });
-    out += "</svg>"; $("#raChart").innerHTML = out;
+    out += '<text x="' + (L + iw) + '" y="' + (T + 13) + '" text-anchor="end" class="svg-axis" style="fill:#ffb3b3">红圈：超287字上限（仍计入主分析）</text></svg>'; $("#raChart").innerHTML = out;
     $("#raLegend").innerHTML = P.map(p => '<span class="li"><span class="platform-dot" style="background:' + COLORS[p] + ';width:16px;height:4px;border-radius:2px;vertical-align:3px"></span>' + p + "</span>").join("");
-    $("#raNote").textContent = (raMetric === "v" ? "V 越大表示该篇内部长短句差异越大。" : "D 是固定模板词命中/句，越高表示套话、连接词或程式化表达越集中。") + " 三轮数值来自同平台同提示的独立生成；轮次差异是描述性波动，样本只有3轮，不足以估计总体方差或确定“稳定版本”。";
+    $("#raNote").textContent = (raMetric === "v" ? "V 越大表示该篇内部长短句差异越大。" : "D 是固定模板词命中/句，越高表示套话、连接词或程式化表达越集中。") + " 主分析每格4轮回传（DeepSeek取官网R2—R5，其余R1—R4）。轮间差异仅描述本批实际回传，不构成总体参数区间，也不存在通用“稳定/不稳定”阈值；豆包R4两篇超限、Kimi R4换号见报告4.1。";
     bindTips($("#rewrite"));
   }
   $("#raGenre").addEventListener("change", e => { raGenre = e.target.value; renderRA(); });
@@ -210,7 +211,9 @@ const GCOLOR = { "按要点写作G": "#4ea3df", "轻度润色P": "#ffb24a", "AI�
   }
   function rwLegendIcon(group) { return '<svg viewBox="0 0 20 18" width="20" height="18" aria-hidden="true">' + rwMarker(group, 10, 9, GCOLOR[group], 1) + "</svg>"; }
   function renderRW() {
-    const rows = D.controls.filter(r => r.genre === "成长议论文" && Number.isFinite(r.v) && Number.isFinite(r.d));
+    const historical = D.controls.filter(r => r.genre === "成长议论文" && r.group !== "AI改写RA" && Number.isFinite(r.v) && Number.isFinite(r.d));
+ const extended = STAB_DATA.detail.filter(r => r.primary_include && r.genre === "R").map(r => ({ id: r.id, group: "AI改写RA", genre: r.genre_label, source: r.platform === "智谱清言" ? "智谱" : r.platform, round: r.primary_round, v: r.V, d: r.D22, s: null, q: null }));
+    const rows = historical.concat(extended);
     const W = 880, H = 440, L = 74, R = 23, T = 20, B = 63, iw = W - L - R, ih = H - T - B;
     const sx = v => L + v / 360 * iw, sy = d => T + ih - d / .7 * ih;
     let out = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="成长底稿任务组V-D分布散点图">';
